@@ -1,0 +1,43 @@
+/** Trigonometry lookup table for projectile patterns.
+ *  16 entries covering 0-360 degrees.
+ *  Values scaled x10 (sin(90deg) = 10).
+ *  Index 0=up(0deg), 4=right(90deg), 8=down(180deg), 12=left(270deg). */
+class Trig {
+    static Array sinTable;
+
+    function void init() {
+        let sinTable = Array.new(16);
+        let sinTable[0]  = 0;
+        let sinTable[1]  = 4;
+        let sinTable[2]  = 7;
+        let sinTable[3]  = 9;
+        let sinTable[4]  = 10;
+        let sinTable[5]  = 9;
+        let sinTable[6]  = 7;
+        let sinTable[7]  = 4;
+        let sinTable[8]  = 0;
+        let sinTable[9]  = -4;
+        let sinTable[10] = -7;
+        let sinTable[11] = -9;
+        let sinTable[12] = -10;
+        let sinTable[13] = -9;
+        let sinTable[14] = -7;
+        let sinTable[15] = -4;
+        return;
+    }
+
+    function int sin(int angle) {
+        while (angle < 0)  { let angle = angle + 16; }
+        while (angle > 15) { let angle = angle - 16; }
+        return sinTable[angle];
+    }
+
+    function int cos(int angle) {
+        return Trig.sin(angle + 4);
+    }
+
+    function void dispose() {
+        do sinTable.dispose();
+        return;
+    }
+}

@@ -1,0 +1,407 @@
+/** Main game loop, wave management, combat resolution. */
+class Game {
+    field Player player;
+    field Array enemies;     // Array of Enemy objects
+    field int enemyCount;
+    field int maxEnemies;
+
+    field int wave;
+    field int waveTimer;     // ticks until next wave
+    field boolean waveCleared;
+
+    field int bossWarning;   // ticks of warning before boss
+    field int bossType;      // which boss to spawn
+
+    field int levelUpTimer;  // display timer
+    field int waveAnnounce;  // display timer
+
+    field boolean running;
+
+    constructor Game new() {
+        let maxEnemies = 16;
+        let enemies = Array.new(16);
+        let enemyCount = 0;
+        let player = Player.new();
+        let wave = 0;
+        let waveTimer = 60;
+        let waveCleared = true;
+        let bossWarning = 0;
+        let bossType = -1;
+        let levelUpTimer = 0;
+        let waveAnnounce = 0;
+        let running = true;
+        return this;
+    }
+
+    /** Main game loop */
+    method void run() {
+        var int key, dx, dy;
+        var int dmg, i;
+
+        // Initial draw
+        do Draw.clearScreen();
+        do Draw.drawBorder();
+
+        while (running) {
+            // ===== INPUT =====
+            let key = Keyboard.keyPressed();
+            let dx = 0;
+            let dy = 0;
+            if (key = 130) { let dx = -1; }  // left
+            if (key = 132) { let dx = 1; }   // right
+            if (key = 131) { let dy = -1; }  // up
+            if (key = 133) { let dy = 1; }   // down
+
+            // ===== UPDATE PLAYER =====
+            do player.update(dx, dy);
+
+            // Attack
+            if (key = 32) {
+                do player.attack();
+            }
+
+            // ===== COMBAT: PLAYER ATTACKS ENEMIES =====
+            if (player.isAttacking()) {
+                do checkPlayerAttacks();
+            }
+
+            // ===== UPDATE ENEMIES =====
+            do updateEnemies();
+
+            // ===== UPDATE BULLETS =====
+            let dmg = Bullet.update(player.getX(), player.getY());
+            if (dmg > 0) {
+                do player.takeDamage(dmg);
+            }
+
+            // ===== BOSS ABILITIES =====
+            do processBossAbilities();
+
+            // ===== REMOVE DEAD ENEMIES =====
+            do removeDeadEnemies();
+
+            // ===== WAVE MANAGEMENT =====
+            do manageWaves();
+
+            // ===== TIMERS =====
+            if (levelUpTimer > 0) { let levelUpTimer = levelUpTimer - 1; }
+            if (waveAnnounce > 0) { let waveAnnounce = waveAnnounce - 1; }
+
+            // ===== CHECK DEATH =====
+            if (~player.isAlive()) {
+                let running = false;
+            }
+
+            // ===== RENDER =====
+            do render();
+
+            do Sys.wait(30); // ~33 fps
+        }
+
+        return;
+    }
+
+    /** Check player melee attacks against all enemies */
+    method void checkPlayerAttacks() {
+        var int i, dmg, prevLv;
+        var Enemy e;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            if (player.hitCheck(e.getX(), e.getY(), e.getSize())) {
+                let dmg = player.getATK() + RNG.range(3);
+                do e.hit(dmg, player.getX(), player.getY());
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Update enemy AI and contact damage */
+    method void updateEnemies() {
+        var int i;
+        var Enemy e;
+        var boolean canAtk;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            let canAtk = e.tick();
+
+            // Move toward player
+            do e.moveToward(player.getX(), player.getY());
+
+            // Contact damage
+            if (canAtk & e.isTouching(player.getX(), player.getY())) {
+                do player.takeDamage(e.getDamage());
+                do e.didAttack();
+            }
+
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Process boss ability cooldowns and spawn projectiles */
+    method void processBossAbilities() {
+        var int i, abi, spd;
+        var Enemy e;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            if (e.getIsBoss()) {
+                let abi = e.tickAbility();
+                if (abi > -1) {
+                    // Speed is higher in phase 2
+                    if (e.getPhase2()) { let spd = 18; }
+                    else               { let spd = 13; }
+
+                    // 0=burst8
+                    if (abi = 0) {
+                        do Bullet.spawnBurst(e.getX(), e.getY(), 8, spd, RNG.range(16));
+                    }
+                    // 1=burst16
+                    if (abi = 1) {
+                        do Bullet.spawnBurst(e.getX(), e.getY(), 16, spd, RNG.range(16));
+                    }
+                    // 2=aimed triple
+                    if (abi = 2) {
+                        do Bullet.spawnAimed(e.getX(), e.getY(), player.getX(), player.getY(), spd);
+                    }
+                    // 3=spiral
+                    if (abi = 3) {
+                        do Bullet.spawnSpiral(e.getX(), e.getY(), spd, e.getSpiralOfs());
+                    }
+                    // 4=shockwave (burst20)
+                    if (abi = 4) {
+                        do Bullet.spawnBurst(e.getX(), e.getY(), 16, spd + 4, 0);
+                    }
+                    // 5=cross
+                    if (abi = 5) {
+                        do Bullet.spawnCross(e.getX(), e.getY(), spd);
+                    }
+                    // 6=rain
+                    if (abi = 6) {
+                        if (e.getPhase2()) { do Bullet.spawnRain(8, spd); }
+                        else               { do Bullet.spawnRain(5, spd); }
+                    }
+                }
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Remove dead enemies, grant XP */
+    method void removeDeadEnemies() {
+        var int i, prevLv;
+        var Enemy e;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            if (e.isDead()) {
+                // Grant XP
+                let prevLv = player.getLevel();
+                do player.gainXP(e.getXP());
+                do player.addKill();
+
+                // Check level up
+                if (player.getLevel() > prevLv) {
+                    let levelUpTimer = 30;
+                }
+
+                // If boss, clear bullets
+                if (e.getIsBoss()) {
+                    do Bullet.clearAll();
+                    let bossType = -1;
+                }
+
+                // Dispose and swap-remove
+                do e.dispose();
+                let enemyCount = enemyCount - 1;
+                if (i < enemyCount) {
+                    let enemies[i] = enemies[enemyCount];
+                }
+                // Don't increment i
+            } else {
+                let i = i + 1;
+            }
+        }
+        return;
+    }
+
+    /** Manage wave spawning */
+    method void manageWaves() {
+        var int isBossWave;
+
+        // Boss warning countdown
+        if (bossWarning > 0) {
+            let bossWarning = bossWarning - 1;
+            if (bossWarning = 0) {
+                do spawnBoss(bossType);
+            }
+            return;
+        }
+
+        // All enemies dead?
+        if (enemyCount = 0) {
+            if (~waveCleared) {
+                let waveCleared = true;
+                let waveTimer = 60; // ~2 sec pause
+            }
+        }
+
+        if (waveCleared & (enemyCount = 0)) {
+            let waveTimer = waveTimer - 1;
+            if (waveTimer < 1) {
+                let wave = wave + 1;
+                let waveAnnounce = 30;
+                let waveCleared = false;
+
+                // Check if boss wave
+                let isBossWave = wave - ((wave / 5) * 5); // mod 5
+                if ((isBossWave = 0) & (wave > 0)) {
+                    // Boss wave: spawn some mobs + queue boss
+                    do spawnMobs(1, 2 + (wave / 10));
+                    let bossWarning = 50;
+                    // Select boss type
+                    if (wave < 6)       { let bossType = 3; } // oni
+                    else {
+                        if (wave < 11)  { let bossType = 4; } // shogun
+                        else {
+                            if (wave < 16) { let bossType = 5; } // kage
+                            else           { let bossType = 6; } // lord
+                        }
+                    }
+                } else {
+                    // Normal wave
+                    do spawnNormalWave();
+                }
+            }
+        }
+        return;
+    }
+
+    /** Spawn normal wave mobs based on wave number */
+    method void spawnNormalWave() {
+        var int slimes, skels, demons;
+        let slimes = Math.min(7, 3 + wave);
+        let skels = 0;
+        let demons = 0;
+
+        if (wave > 1) { let skels = Math.min(5, wave / 2); }
+        if (wave > 4) { let demons = Math.min(3, (wave - 4) / 3); }
+
+        do spawnMobs(0, slimes);
+        if (skels > 0) { do spawnMobs(1, skels); }
+        if (demons > 0) { do spawnMobs(2, demons); }
+        return;
+    }
+
+    /** Spawn N enemies of given type from random edges */
+    method void spawnMobs(int etype, int count) {
+        var int i, edge, sx, sy;
+        let i = 0;
+        while ((i < count) & (enemyCount < maxEnemies)) {
+            let edge = RNG.range(4);
+            if (edge = 0) { let sx = 20 + RNG.range(440); let sy = -8; }
+            if (edge = 1) { let sx = 20 + RNG.range(440); let sy = 232; }
+            if (edge = 2) { let sx = -8; let sy = 20 + RNG.range(184); }
+            if (edge = 3) { let sx = 488; let sy = 20 + RNG.range(184); }
+            let enemies[enemyCount] = Enemy.new(etype, sx, sy);
+            let enemyCount = enemyCount + 1;
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Spawn a boss enemy */
+    method void spawnBoss(int bt) {
+        if (enemyCount < maxEnemies) {
+            let enemies[enemyCount] = Enemy.new(bt, 240, -15);
+            let enemyCount = enemyCount + 1;
+        }
+        return;
+    }
+
+    /** Render current frame */
+    method void render() {
+        var int i;
+        var Enemy e;
+        var boolean hasBoss;
+        var Enemy bossRef;
+
+        // Clear arena
+        do Draw.clearArena();
+
+        // Draw bullets
+        do Draw.drawBullets(Bullet.getCount());
+
+        // Draw enemies
+        let hasBoss = false;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            do Draw.drawEnemy(e.getX(), e.getY(), e.getType(), e.getSize(), e.isFlashing(), e.getPhase2());
+            if (e.getIsBoss()) {
+                let hasBoss = true;
+                let bossRef = e;
+            }
+            let i = i + 1;
+        }
+
+        // Draw player
+        do Draw.drawPlayer(player.getX(), player.getY(), player.getDir(),
+                           player.isAttacking(), player.getRange(),
+                           player.isInvincible(), player.getInvTimer());
+
+        if (player.isExhausted()) {
+            do Draw.drawExhaust(player.getX(), player.getY());
+        }
+
+        // Draw boss bar
+        if (hasBoss) {
+            do Draw.drawBossBar(bossRef.getHP(), bossRef.getMaxHP(), bossRef.getPhase2());
+        }
+
+        // HUD
+        do Draw.drawHUD(player.getHP(), player.getMaxHP(),
+                        player.getXP(), player.getXPNeeded(),
+                        player.getStamina(), player.getMaxStam(),
+                        player.isExhausted(),
+                        player.getLevel(), wave, player.getKills());
+
+        // Overlays
+        if (waveAnnounce > 0) { do Draw.drawWaveText(wave); }
+        if (bossWarning > 0)  { do Draw.drawBossWarning(); }
+        if (levelUpTimer > 0) { do Draw.drawLevelUp(player.getLevel()); }
+
+        // Redraw border (may have been overwritten)
+        do Draw.drawBorder();
+
+        return;
+    }
+
+    /** Cleanup */
+    method void disposeAll() {
+        var int i;
+        var Enemy e;
+        let i = 0;
+        while (i < enemyCount) {
+            let e = enemies[i];
+            do e.dispose();
+            let i = i + 1;
+        }
+        do enemies.dispose();
+        do player.dispose();
+        return;
+    }
+
+    method int getWave() { return wave; }
+    method int getLevel() { return player.getLevel(); }
+    method int getKills() { return player.getKills(); }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

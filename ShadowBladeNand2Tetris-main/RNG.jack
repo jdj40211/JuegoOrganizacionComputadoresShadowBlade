@@ -1,0 +1,47 @@
+/** Pseudo-random number generator for 16-bit Jack. */
+class RNG {
+    static int seed;
+
+    function void init(int s) {
+        if (s = 0) { let s = 12345; }
+        let seed = s;
+        return;
+    }
+
+    function void seedFromInput() {
+        var int key, timer;
+        let timer = 0;
+        while (key = 0) {
+            let key = Keyboard.keyPressed();
+            let timer = timer + 1;
+            if (timer > 30000) { let timer = 1; }
+        }
+        while (~(Keyboard.keyPressed() = 0)) {
+            let timer = timer + 1;
+            if (timer > 30000) { let timer = 1; }
+        }
+        let seed = timer;
+        if (seed = 0) { let seed = 7919; }
+        return;
+    }
+
+    function int next() {
+        let seed = seed * 181;
+        let seed = seed + 359;
+        let seed = seed & 32767;
+        return seed;
+    }
+
+    function int range(int max) {
+        var int val;
+        if (max < 2) { return 0; }
+        let val = RNG.next();
+        let val = val - ((val / max) * max);
+        if (val < 0) { let val = val + max; }
+        return val;
+    }
+
+    function int between(int lo, int hi) {
+        return lo + RNG.range((hi - lo) + 1);
+    }
+}

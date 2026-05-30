@@ -1,0 +1,380 @@
+/** Renders all game visuals to the 512x256 1-bit screen.
+ *  Arena is 480x224 pixels, offset (16, 16).
+ *  All strings are pre-allocated to avoid heap leaks.
+ */
+class Draw {
+    static int ox, oy;
+    static int aw, ah;
+    static String sHP, sXP, sSTA, sSTAX, sLv, sATK, sW;
+    static String numBuf;
+    static String sWAVE, sBOSS, sLEVEL, sExcl;
+    static String sT1, sT2, sC1, sC2, sC3, sI1, sI2, sSt;
+    static String sDef, sLvL, sWvL, sKlL, sRty;
+
+    function void init() {
+        let ox = 16;
+        let oy = 16;
+        let aw = 480;
+        let ah = 224;
+        let numBuf = String.new(6);
+        let sHP = "HP";
+        let sXP = "XP";
+        let sSTA = "STA";
+        let sSTAX = "STA!";
+        let sLv = "Lv";
+        let sATK = "ATK:";
+        let sW = "W";
+        let sWAVE = "WAVE ";
+        let sBOSS = "!! BOSS INCOMING !!";
+        let sLEVEL = "LEVEL ";
+        let sExcl = "!";
+        let sT1 = "SHADOW BLADE";
+        let sT2 = "Nand2Tetris Action RPG";
+        let sC1 = "Arrows: Move (costs stamina)";
+        let sC2 = "Space:  Attack";
+        let sC3 = "Stand still to regen stamina";
+        let sI1 = "Kill mobs, gain XP, level up.";
+        let sI2 = "Every 5 waves: BOSS with bullets!";
+        let sSt = "Press any key to start";
+        let sDef = "DEFEATED";
+        let sLvL = "Level: ";
+        let sWvL = "Wave:  ";
+        let sKlL = "Kills: ";
+        let sRty = "Press any key to retry";
+        return;
+    }
+
+    function void printNum(int val) {
+        do numBuf.setInt(val);
+        do Output.printString(numBuf);
+        return;
+    }
+
+    function void clearScreen() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(0, 0, 511, 255);
+        return;
+    }
+
+    function void clearArena() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(ox, oy, ox + aw - 1, oy + ah - 1);
+        return;
+    }
+
+    function void drawBorder() {
+        do Screen.setColor(true);
+        do Screen.drawLine(ox - 1, oy - 1, ox + aw, oy - 1);
+        do Screen.drawLine(ox - 1, oy + ah, ox + aw, oy + ah);
+        do Screen.drawLine(ox - 1, oy - 1, ox - 1, oy + ah);
+        do Screen.drawLine(ox + aw, oy - 1, ox + aw, oy + ah);
+        return;
+    }
+
+    function void drawPlayer(int px, int py, int dir, boolean isAtk, int atkRange, boolean inv, int invT) {
+        var int sx, sy, ex, ey;
+
+        if (inv & ((invT & 2) = 0)) { return; }
+
+        let sx = ox + px;
+        let sy = oy + py;
+
+        if ((sx < ox) | (sx > (ox + aw - 8))) { return; }
+        if ((sy < oy) | (sy > (oy + ah - 8))) { return; }
+
+        do Screen.setColor(true);
+        do Screen.drawRectangle(sx - 4, sy - 5, sx + 3, sy + 4);
+        do Screen.drawRectangle(sx - 3, sy - 8, sx + 2, sy - 5);
+
+        do Screen.setColor(false);
+        do Screen.drawRectangle(sx - 3, sy - 7, sx + 2, sy - 6);
+
+        do Screen.setColor(true);
+        do Screen.drawPixel(sx - 2, sy - 7);
+        do Screen.drawPixel(sx + 1, sy - 7);
+
+        if (isAtk) {
+            if (dir = 0) { let ex = sx; let ey = sy - atkRange; }
+            if (dir = 1) { let ex = sx; let ey = sy + atkRange; }
+            if (dir = 2) { let ex = sx - atkRange; let ey = sy; }
+            if (dir = 3) { let ex = sx + atkRange; let ey = sy; }
+            if (ex < ox) { let ex = ox; }
+            if (ex > (ox + aw - 1)) { let ex = ox + aw - 1; }
+            if (ey < oy) { let ey = oy; }
+            if (ey > (oy + ah - 1)) { let ey = oy + ah - 1; }
+            do Screen.setColor(true);
+            do Screen.drawLine(sx, sy, ex, ey);
+        }
+
+        return;
+    }
+
+    function void drawExhaust(int px, int py) {
+        var int sx, sy;
+        let sx = ox + px;
+        let sy = oy + py - 12;
+        if (sy < oy) { return; }
+        do Screen.setColor(true);
+        do Screen.drawLine(sx - 2, sy - 2, sx + 2, sy + 2);
+        do Screen.drawLine(sx + 2, sy - 2, sx - 2, sy + 2);
+        return;
+    }
+
+    function void drawEnemy(int ex, int ey, int etype, int sz, boolean flash, boolean phase2) {
+        var int sx, sy;
+        let sx = ox + ex;
+        let sy = oy + ey;
+
+        if ((sx < (ox - sz)) | (sx > (ox + aw + sz))) { return; }
+        if ((sy < (oy - sz)) | (sy > (oy + ah + sz))) { return; }
+
+        if (etype = 0) {
+            do Screen.setColor(~flash);
+            do Screen.drawCircle(sx, sy, sz);
+            if (flash) {
+                do Screen.setColor(true);
+                do Screen.drawCircle(sx, sy, sz + 1);
+                do Screen.setColor(false);
+                do Screen.drawCircle(sx, sy, sz);
+            }
+            return;
+        }
+
+        if (etype = 1) {
+            do Screen.setColor(~flash);
+            do Screen.drawRectangle(sx - sz, sy - sz, sx + sz, sy + sz);
+            do Screen.setColor(flash);
+            do Screen.drawRectangle(sx - 2, sy - 2, sx - 1, sy - 1);
+            do Screen.drawRectangle(sx + 1, sy - 2, sx + 2, sy - 1);
+            do Screen.drawRectangle(sx - 1, sy + 1, sx + 1, sy + 2);
+            return;
+        }
+
+        if (etype = 2) {
+            do Screen.setColor(~flash);
+            do Screen.drawRectangle(sx - sz, sy, sx + sz, sy + sz);
+            do Screen.drawRectangle(sx - (sz / 2), sy - sz, sx + (sz / 2), sy);
+            do Screen.setColor(flash);
+            do Screen.drawPixel(sx - 2, sy);
+            do Screen.drawPixel(sx + 2, sy);
+            return;
+        }
+
+        if (etype > 2) {
+            do Screen.setColor(~flash);
+            do Screen.drawRectangle(sx - sz, sy - sz, sx + sz, sy + sz);
+            do Screen.setColor(flash);
+            do Screen.drawRectangle(sx - sz + 3, sy - sz + 3, sx + sz - 3, sy + sz - 3);
+            do Screen.setColor(~flash);
+            do Screen.drawRectangle(sx - 4, sy - 3, sx - 2, sy - 1);
+            do Screen.drawRectangle(sx + 2, sy - 3, sx + 4, sy - 1);
+            if (phase2) {
+                do Screen.setColor(~flash);
+                do Screen.drawRectangle(sx - 3, sy + 2, sx + 3, sy + 3);
+            }
+            do Screen.setColor(true);
+            do Screen.drawLine(sx - sz, sy - sz, sx - sz - 3, sy - sz - 5);
+            do Screen.drawLine(sx + sz, sy - sz, sx + sz + 3, sy - sz - 5);
+
+            if (phase2) {
+                do Screen.setColor(true);
+                do Screen.drawRectangle(sx - sz - 2, sy - sz - 2, sx + sz + 2, sy - sz - 1);
+                do Screen.drawRectangle(sx - sz - 2, sy + sz + 1, sx + sz + 2, sy + sz + 2);
+                do Screen.drawRectangle(sx - sz - 2, sy - sz, sx - sz - 1, sy + sz);
+                do Screen.drawRectangle(sx + sz + 1, sy - sz, sx + sz + 2, sy + sz);
+            }
+        }
+
+        return;
+    }
+
+    function void drawBossBar(int hp, int maxHp, boolean phase2) {
+        var int barW, filled;
+        let barW = 200;
+        let filled = (hp * barW) / maxHp;
+        do Screen.setColor(true);
+        do Screen.drawRectangle(156, 2, 356, 8);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(157, 3, 355, 7);
+        if (filled > 0) {
+            do Screen.setColor(true);
+            do Screen.drawRectangle(157, 3, 156 + filled, 7);
+        }
+        if (phase2) {
+            do Screen.setColor(true);
+            do Screen.drawPixel(150, 5);
+            do Screen.drawPixel(362, 5);
+        }
+        return;
+    }
+
+    function void drawBullets(int cnt) {
+        var int i, bsx, bsy;
+        let i = 0;
+        while (i < cnt) {
+            if (~Bullet.isDelayed(i)) {
+                let bsx = ox + Bullet.getScreenX(i);
+                let bsy = oy + Bullet.getScreenY(i);
+                if ((bsx > (ox - 3)) & (bsx < (ox + aw + 3)) & (bsy > (oy - 3)) & (bsy < (oy + ah + 3))) {
+                    do Screen.setColor(true);
+                    do Screen.drawRectangle(bsx - 2, bsy - 2, bsx + 2, bsy + 2);
+                }
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    function void drawHUD(int hp, int maxHp, int xp, int xpN,
+                          int stam, int maxStam, boolean exh,
+                          int level, int wave, int kills) {
+        var int hpW, xpW, stW;
+
+        do Screen.setColor(false);
+        do Screen.drawRectangle(0, 242, 511, 255);
+
+        do Screen.setColor(true);
+        do Screen.drawRectangle(2, 244, 152, 250);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(3, 245, 151, 249);
+        let hpW = (hp * 148) / maxHp;
+        if (hpW > 0) {
+            do Screen.setColor(true);
+            do Screen.drawRectangle(3, 245, 2 + hpW, 249);
+        }
+
+        do Screen.setColor(true);
+        do Screen.drawRectangle(180, 244, 330, 250);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(181, 245, 329, 249);
+        let xpW = (xp * 148) / xpN;
+        if (xpW > 0) {
+            do Screen.setColor(true);
+            do Screen.drawRectangle(181, 245, 180 + xpW, 249);
+        }
+
+        do Screen.setColor(true);
+        do Screen.drawRectangle(358, 244, 508, 250);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(359, 245, 507, 249);
+        let stW = (stam * 148) / maxStam;
+        if (stW > 0) {
+            do Screen.setColor(true);
+            if (exh) {
+                do Screen.drawRectangle(359, 246, 358 + stW, 248);
+            } else {
+                do Screen.drawRectangle(359, 245, 358 + stW, 249);
+            }
+        }
+
+        do Output.moveCursor(22, 0);
+        do Output.printString(sHP);
+        do Output.moveCursor(22, 23);
+        do Output.printString(sXP);
+        do Output.moveCursor(22, 45);
+        if (exh) { do Output.printString(sSTAX); }
+        else     { do Output.printString(sSTA); }
+
+        do Output.moveCursor(0, 0);
+        do Output.printString(sLv);
+        do Draw.printNum(level);
+        do Output.moveCursor(0, 6);
+        do Output.printString(sATK);
+        do Draw.printNum(kills);
+
+        do Output.moveCursor(0, 25);
+        do Output.printString(sW);
+        do Draw.printNum(wave);
+
+        return;
+    }
+
+    function void drawWaveText(int wave) {
+        do Output.moveCursor(10, 26);
+        do Output.printString(sWAVE);
+        do Draw.printNum(wave);
+        return;
+    }
+
+    function void drawBossWarning() {
+        do Output.moveCursor(10, 20);
+        do Output.printString(sBOSS);
+        return;
+    }
+
+    function void drawLevelUp(int level) {
+        do Output.moveCursor(9, 24);
+        do Output.printString(sLEVEL);
+        do Draw.printNum(level);
+        do Output.printString(sExcl);
+        return;
+    }
+
+    function void drawGameOver(int level, int wave, int kills) {
+        do Draw.clearScreen();
+        do Output.moveCursor(8, 24);
+        do Output.printString(sDef);
+        do Output.moveCursor(10, 20);
+        do Output.printString(sLvL);
+        do Draw.printNum(level);
+        do Output.moveCursor(11, 20);
+        do Output.printString(sWvL);
+        do Draw.printNum(wave);
+        do Output.moveCursor(12, 20);
+        do Output.printString(sKlL);
+        do Draw.printNum(kills);
+        do Output.moveCursor(15, 16);
+        do Output.printString(sRty);
+        return;
+    }
+
+    function void drawTitle() {
+        do Draw.clearScreen();
+        do Output.moveCursor(5, 20);
+        do Output.printString(sT1);
+        do Output.moveCursor(7, 16);
+        do Output.printString(sT2);
+        do Output.moveCursor(10, 14);
+        do Output.printString(sC1);
+        do Output.moveCursor(11, 14);
+        do Output.printString(sC2);
+        do Output.moveCursor(12, 14);
+        do Output.printString(sC3);
+        do Output.moveCursor(14, 12);
+        do Output.printString(sI1);
+        do Output.moveCursor(15, 12);
+        do Output.printString(sI2);
+        do Output.moveCursor(18, 16);
+        do Output.printString(sSt);
+        return;
+    }
+
+    function void dispose() {
+        do sHP.dispose();
+        do sXP.dispose();
+        do sSTA.dispose();
+        do sSTAX.dispose();
+        do sLv.dispose();
+        do sATK.dispose();
+        do sW.dispose();
+        do numBuf.dispose();
+        do sWAVE.dispose();
+        do sBOSS.dispose();
+        do sLEVEL.dispose();
+        do sExcl.dispose();
+        do sT1.dispose();
+        do sT2.dispose();
+        do sC1.dispose();
+        do sC2.dispose();
+        do sC3.dispose();
+        do sI1.dispose();
+        do sI2.dispose();
+        do sSt.dispose();
+        do sDef.dispose();
+        do sLvL.dispose();
+        do sWvL.dispose();
+        do sKlL.dispose();
+        do sRty.dispose();
+        return;
+    }
+}

@@ -1,0 +1,1111 @@
+function Game.new 0
+push constant 12
+call Memory.alloc 1
+pop pointer 0
+push constant 16
+pop this 3
+push constant 16
+call Array.new 1
+pop this 1
+push constant 0
+pop this 2
+call Player.new 0
+pop this 0
+push constant 0
+pop this 4
+push constant 60
+pop this 5
+push constant 0
+not
+pop this 6
+push constant 0
+pop this 7
+push constant 1
+neg
+pop this 8
+push constant 0
+pop this 9
+push constant 0
+pop this 10
+push constant 0
+not
+pop this 11
+push pointer 0
+return
+function Game.run 5
+push argument 0
+pop pointer 0
+call Draw.clearScreen 0
+pop temp 0
+call Draw.drawBorder 0
+pop temp 0
+label WHILE_EXP0
+push this 11
+not
+if-goto WHILE_END0
+call Keyboard.keyPressed 0
+pop local 0
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+push local 0
+push constant 130
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 1
+neg
+pop local 1
+label IF_FALSE0
+push local 0
+push constant 132
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 1
+pop local 1
+label IF_FALSE1
+push local 0
+push constant 131
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 1
+neg
+pop local 2
+label IF_FALSE2
+push local 0
+push constant 133
+eq
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 1
+pop local 2
+label IF_FALSE3
+push this 0
+push local 1
+push local 2
+call Player.update 3
+pop temp 0
+push local 0
+push constant 32
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push this 0
+call Player.attack 1
+pop temp 0
+label IF_FALSE4
+push this 0
+call Player.isAttacking 1
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push pointer 0
+call Game.checkPlayerAttacks 1
+pop temp 0
+label IF_FALSE5
+push pointer 0
+call Game.updateEnemies 1
+pop temp 0
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+call Bullet.update 2
+pop local 3
+push local 3
+push constant 0
+gt
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push this 0
+push local 3
+call Player.takeDamage 2
+pop temp 0
+label IF_FALSE6
+push pointer 0
+call Game.processBossAbilities 1
+pop temp 0
+push pointer 0
+call Game.removeDeadEnemies 1
+pop temp 0
+push pointer 0
+call Game.manageWaves 1
+pop temp 0
+push this 9
+push constant 0
+gt
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push this 9
+push constant 1
+sub
+pop this 9
+label IF_FALSE7
+push this 10
+push constant 0
+gt
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push this 10
+push constant 1
+sub
+pop this 10
+label IF_FALSE8
+push this 0
+call Player.isAlive 1
+not
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push constant 0
+pop this 11
+label IF_FALSE9
+push pointer 0
+call Game.render 1
+pop temp 0
+push constant 30
+call Sys.wait 1
+pop temp 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.checkPlayerAttacks 4
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 3
+push this 0
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push local 3
+call Enemy.getSize 1
+call Player.hitCheck 4
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 0
+call Player.getATK 1
+push constant 3
+call RNG.range 1
+add
+pop local 1
+push local 3
+push local 1
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+call Enemy.hit 4
+pop temp 0
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.updateEnemies 3
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+call Enemy.tick 1
+pop local 2
+push local 1
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+call Enemy.moveToward 3
+pop temp 0
+push local 2
+push local 1
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+call Enemy.isTouching 3
+and
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 0
+push local 1
+call Enemy.getDamage 1
+call Player.takeDamage 2
+pop temp 0
+push local 1
+call Enemy.didAttack 1
+pop temp 0
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.processBossAbilities 4
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 3
+push local 3
+call Enemy.getIsBoss 1
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 3
+call Enemy.tickAbility 1
+pop local 1
+push local 1
+push constant 1
+neg
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push local 3
+call Enemy.getPhase2 1
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 18
+pop local 2
+goto IF_END2
+label IF_FALSE2
+push constant 13
+pop local 2
+label IF_END2
+push local 1
+push constant 0
+eq
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push constant 8
+push local 2
+push constant 16
+call RNG.range 1
+call Bullet.spawnBurst 5
+pop temp 0
+label IF_FALSE3
+push local 1
+push constant 1
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push constant 16
+push local 2
+push constant 16
+call RNG.range 1
+call Bullet.spawnBurst 5
+pop temp 0
+label IF_FALSE4
+push local 1
+push constant 2
+eq
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+push local 2
+call Bullet.spawnAimed 5
+pop temp 0
+label IF_FALSE5
+push local 1
+push constant 3
+eq
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push local 2
+push local 3
+call Enemy.getSpiralOfs 1
+call Bullet.spawnSpiral 4
+pop temp 0
+label IF_FALSE6
+push local 1
+push constant 4
+eq
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push constant 16
+push local 2
+push constant 4
+add
+push constant 0
+call Bullet.spawnBurst 5
+pop temp 0
+label IF_FALSE7
+push local 1
+push constant 5
+eq
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push local 3
+call Enemy.getX 1
+push local 3
+call Enemy.getY 1
+push local 2
+call Bullet.spawnCross 3
+pop temp 0
+label IF_FALSE8
+push local 1
+push constant 6
+eq
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push local 3
+call Enemy.getPhase2 1
+if-goto IF_TRUE10
+goto IF_FALSE10
+label IF_TRUE10
+push constant 8
+push local 2
+call Bullet.spawnRain 2
+pop temp 0
+goto IF_END10
+label IF_FALSE10
+push constant 5
+push local 2
+call Bullet.spawnRain 2
+pop temp 0
+label IF_END10
+label IF_FALSE9
+label IF_FALSE1
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.removeDeadEnemies 3
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 2
+call Enemy.isDead 1
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 0
+call Player.getLevel 1
+pop local 1
+push this 0
+push local 2
+call Enemy.getXP 1
+call Player.gainXP 2
+pop temp 0
+push this 0
+call Player.addKill 1
+pop temp 0
+push this 0
+call Player.getLevel 1
+push local 1
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 30
+pop this 9
+label IF_FALSE1
+push local 2
+call Enemy.getIsBoss 1
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+call Bullet.clearAll 0
+pop temp 0
+push constant 1
+neg
+pop this 8
+label IF_FALSE2
+push local 2
+call Enemy.dispose 1
+pop temp 0
+push this 2
+push constant 1
+sub
+pop this 2
+push local 0
+push this 2
+lt
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push local 0
+push this 1
+add
+push this 2
+push this 1
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_FALSE3
+goto IF_END0
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+label IF_END0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.manageWaves 1
+push argument 0
+pop pointer 0
+push this 7
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 7
+push constant 1
+sub
+pop this 7
+push this 7
+push constant 0
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push pointer 0
+push this 8
+call Game.spawnBoss 2
+pop temp 0
+label IF_FALSE1
+push constant 0
+return
+label IF_FALSE0
+push this 2
+push constant 0
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push this 6
+not
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 0
+not
+pop this 6
+push constant 60
+pop this 5
+label IF_FALSE3
+label IF_FALSE2
+push this 6
+push this 2
+push constant 0
+eq
+and
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push this 5
+push constant 1
+sub
+pop this 5
+push this 5
+push constant 1
+lt
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push this 4
+push constant 1
+add
+pop this 4
+push constant 30
+pop this 10
+push constant 0
+pop this 6
+push this 4
+push this 4
+push constant 5
+call Math.divide 2
+push constant 5
+call Math.multiply 2
+sub
+pop local 0
+push local 0
+push constant 0
+eq
+push this 4
+push constant 0
+gt
+and
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push pointer 0
+push constant 1
+push constant 2
+push this 4
+push constant 10
+call Math.divide 2
+add
+call Game.spawnMobs 3
+pop temp 0
+push constant 50
+pop this 7
+push this 4
+push constant 6
+lt
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push constant 3
+pop this 8
+goto IF_END7
+label IF_FALSE7
+push this 4
+push constant 11
+lt
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push constant 4
+pop this 8
+goto IF_END8
+label IF_FALSE8
+push this 4
+push constant 16
+lt
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push constant 5
+pop this 8
+goto IF_END9
+label IF_FALSE9
+push constant 6
+pop this 8
+label IF_END9
+label IF_END8
+label IF_END7
+goto IF_END6
+label IF_FALSE6
+push pointer 0
+call Game.spawnNormalWave 1
+pop temp 0
+label IF_END6
+label IF_FALSE5
+label IF_FALSE4
+push constant 0
+return
+function Game.spawnNormalWave 3
+push argument 0
+pop pointer 0
+push constant 7
+push constant 3
+push this 4
+add
+call Math.min 2
+pop local 0
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+push this 4
+push constant 1
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 5
+push this 4
+push constant 2
+call Math.divide 2
+call Math.min 2
+pop local 1
+label IF_FALSE0
+push this 4
+push constant 4
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 3
+push this 4
+push constant 4
+sub
+push constant 3
+call Math.divide 2
+call Math.min 2
+pop local 2
+label IF_FALSE1
+push pointer 0
+push constant 0
+push local 0
+call Game.spawnMobs 3
+pop temp 0
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push pointer 0
+push constant 1
+push local 1
+call Game.spawnMobs 3
+pop temp 0
+label IF_FALSE2
+push local 2
+push constant 0
+gt
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push pointer 0
+push constant 2
+push local 2
+call Game.spawnMobs 3
+pop temp 0
+label IF_FALSE3
+push constant 0
+return
+function Game.spawnMobs 4
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push argument 2
+lt
+push this 2
+push this 3
+lt
+and
+not
+if-goto WHILE_END0
+push constant 4
+call RNG.range 1
+pop local 1
+push local 1
+push constant 0
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 20
+push constant 440
+call RNG.range 1
+add
+pop local 2
+push constant 8
+neg
+pop local 3
+label IF_FALSE0
+push local 1
+push constant 1
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 20
+push constant 440
+call RNG.range 1
+add
+pop local 2
+push constant 232
+pop local 3
+label IF_FALSE1
+push local 1
+push constant 2
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 8
+neg
+pop local 2
+push constant 20
+push constant 184
+call RNG.range 1
+add
+pop local 3
+label IF_FALSE2
+push local 1
+push constant 3
+eq
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 488
+pop local 2
+push constant 20
+push constant 184
+call RNG.range 1
+add
+pop local 3
+label IF_FALSE3
+push this 2
+push this 1
+add
+push argument 1
+push local 2
+push local 3
+call Enemy.new 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push this 2
+push constant 1
+add
+pop this 2
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Game.spawnBoss 0
+push argument 0
+pop pointer 0
+push this 2
+push this 3
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 2
+push this 1
+add
+push argument 1
+push constant 240
+push constant 15
+neg
+call Enemy.new 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push this 2
+push constant 1
+add
+pop this 2
+label IF_FALSE0
+push constant 0
+return
+function Game.render 4
+push argument 0
+pop pointer 0
+call Draw.clearArena 0
+pop temp 0
+call Bullet.getCount 0
+call Draw.drawBullets 1
+pop temp 0
+push constant 0
+pop local 2
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+call Enemy.getX 1
+push local 1
+call Enemy.getY 1
+push local 1
+call Enemy.getType 1
+push local 1
+call Enemy.getSize 1
+push local 1
+call Enemy.isFlashing 1
+push local 1
+call Enemy.getPhase2 1
+call Draw.drawEnemy 6
+pop temp 0
+push local 1
+call Enemy.getIsBoss 1
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+not
+pop local 2
+push local 1
+pop local 3
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+push this 0
+call Player.getDir 1
+push this 0
+call Player.isAttacking 1
+push this 0
+call Player.getRange 1
+push this 0
+call Player.isInvincible 1
+push this 0
+call Player.getInvTimer 1
+call Draw.drawPlayer 7
+pop temp 0
+push this 0
+call Player.isExhausted 1
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push this 0
+call Player.getX 1
+push this 0
+call Player.getY 1
+call Draw.drawExhaust 2
+pop temp 0
+label IF_FALSE1
+push local 2
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push local 3
+call Enemy.getHP 1
+push local 3
+call Enemy.getMaxHP 1
+push local 3
+call Enemy.getPhase2 1
+call Draw.drawBossBar 3
+pop temp 0
+label IF_FALSE2
+push this 0
+call Player.getHP 1
+push this 0
+call Player.getMaxHP 1
+push this 0
+call Player.getXP 1
+push this 0
+call Player.getXPNeeded 1
+push this 0
+call Player.getStamina 1
+push this 0
+call Player.getMaxStam 1
+push this 0
+call Player.isExhausted 1
+push this 0
+call Player.getLevel 1
+push this 4
+push this 0
+call Player.getKills 1
+call Draw.drawHUD 10
+pop temp 0
+push this 10
+push constant 0
+gt
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push this 4
+call Draw.drawWaveText 1
+pop temp 0
+label IF_FALSE3
+push this 7
+push constant 0
+gt
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+call Draw.drawBossWarning 0
+pop temp 0
+label IF_FALSE4
+push this 9
+push constant 0
+gt
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push this 0
+call Player.getLevel 1
+call Draw.drawLevelUp 1
+pop temp 0
+label IF_FALSE5
+call Draw.drawBorder 0
+pop temp 0
+push constant 0
+return
+function Game.disposeAll 2
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push this 2
+lt
+not
+if-goto WHILE_END0
+push local 0
+push this 1
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+call Enemy.dispose 1
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push this 1
+call Array.dispose 1
+pop temp 0
+push this 0
+call Player.dispose 1
+pop temp 0
+push constant 0
+return
+function Game.getWave 0
+push argument 0
+pop pointer 0
+push this 4
+return
+function Game.getLevel 0
+push argument 0
+pop pointer 0
+push this 0
+call Player.getLevel 1
+return
+function Game.getKills 0
+push argument 0
+pop pointer 0
+push this 0
+call Player.getKills 1
+return
+function Game.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return

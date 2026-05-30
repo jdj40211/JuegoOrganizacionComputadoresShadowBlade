@@ -1,0 +1,70 @@
+/** SHADOW BLADE - Nand2Tetris Action RPG
+ *  A ninja arena game with stamina, leveling,
+ *  mob waves, and bosses with bullet patterns.
+ *
+ *  Controls:
+ *    Arrow keys = Move (costs stamina)
+ *    Space      = Attack
+ *    Stand still = Regen stamina
+ *
+ *  Bosses appear every 5 waves:
+ *    Wave 5  = Shadow Oni (burst + aimed)
+ *    Wave 10 = Void Shogun (aimed + shockwave)
+ *    Wave 15 = Death Kage (spiral + cross + rain)
+ *    Wave 20 = Demon Lord (ALL abilities)
+ */
+class Main {
+    function void main() {
+        var Game game;
+        var boolean playing;
+        var char key;
+
+        // Initialize subsystems
+        do Trig.init();
+        do Bullet.init();
+        do Draw.init();
+        do RNG.init(42);
+
+        let playing = true;
+
+        while (playing) {
+            // Title screen
+            do Draw.drawTitle();
+
+            // Seed RNG from keypress timing
+            do RNG.seedFromInput();
+
+            // Create and run game
+            let game = Game.new();
+            do game.run();
+
+            // Game over screen
+            do Draw.drawGameOver(game.getLevel(), game.getWave(), game.getKills());
+            do game.disposeAll();
+            do game.dispose();
+
+            // Reset bullet pool
+            do Bullet.clearAll();
+
+            // Wait for key to restart
+            // First wait for all keys released
+            while (~(Keyboard.keyPressed() = 0)) {
+                do Sys.wait(50);
+            }
+            // Then wait for a keypress
+            while (Keyboard.keyPressed() = 0) {
+                do Sys.wait(50);
+            }
+            // Wait for release
+            while (~(Keyboard.keyPressed() = 0)) {
+                do Sys.wait(50);
+            }
+        }
+
+        // Cleanup
+        do Bullet.dispose();
+        do Trig.dispose();
+
+        return;
+    }
+}

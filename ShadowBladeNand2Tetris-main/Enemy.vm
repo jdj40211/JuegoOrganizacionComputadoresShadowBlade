@@ -1,0 +1,1044 @@
+function Enemy.new 0
+push constant 16
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 8
+push argument 1
+pop this 0
+push argument 2
+pop this 1
+push constant 0
+pop this 9
+push constant 0
+pop this 10
+push constant 0
+pop this 12
+push constant 0
+pop this 14
+push constant 0
+pop this 15
+push constant 40
+pop this 13
+push constant 0
+pop this 11
+push argument 0
+push constant 0
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 3
+pop this 2
+push constant 3
+pop this 3
+push constant 8
+pop this 4
+push constant 1
+pop this 5
+push constant 12
+pop this 6
+push constant 5
+pop this 7
+label IF_FALSE0
+push argument 0
+push constant 1
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 6
+pop this 2
+push constant 6
+pop this 3
+push constant 11
+pop this 4
+push constant 2
+pop this 5
+push constant 30
+pop this 6
+push constant 6
+pop this 7
+label IF_FALSE1
+push argument 0
+push constant 2
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 12
+pop this 2
+push constant 12
+pop this 3
+push constant 9
+pop this 4
+push constant 3
+pop this 5
+push constant 55
+pop this 6
+push constant 7
+pop this 7
+label IF_FALSE2
+push argument 0
+push constant 3
+eq
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 80
+pop this 2
+push constant 80
+pop this 3
+push constant 5
+pop this 4
+push constant 4
+pop this 5
+push constant 300
+pop this 6
+push constant 13
+pop this 7
+push constant 0
+not
+pop this 11
+push constant 50
+pop this 13
+label IF_FALSE3
+push argument 0
+push constant 4
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push constant 160
+pop this 2
+push constant 160
+pop this 3
+push constant 5
+pop this 4
+push constant 5
+pop this 5
+push constant 600
+pop this 6
+push constant 15
+pop this 7
+push constant 0
+not
+pop this 11
+push constant 45
+pop this 13
+label IF_FALSE4
+push argument 0
+push constant 5
+eq
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push constant 280
+pop this 2
+push constant 280
+pop this 3
+push constant 4
+pop this 4
+push constant 6
+pop this 5
+push constant 1000
+pop this 6
+push constant 17
+pop this 7
+push constant 0
+not
+pop this 11
+push constant 40
+pop this 13
+label IF_FALSE5
+push argument 0
+push constant 6
+eq
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push constant 500
+pop this 2
+push constant 500
+pop this 3
+push constant 4
+pop this 4
+push constant 8
+pop this 5
+push constant 2000
+pop this 6
+push constant 19
+pop this 7
+push constant 0
+not
+pop this 11
+push constant 35
+pop this 13
+label IF_FALSE6
+push pointer 0
+return
+function Enemy.moveToward 6
+push argument 0
+pop pointer 0
+push argument 1
+push this 0
+sub
+pop local 0
+push argument 2
+push this 1
+sub
+pop local 1
+push local 0
+call Math.abs 1
+pop local 2
+push local 1
+call Math.abs 1
+pop local 3
+push local 2
+push local 3
+add
+pop local 4
+push this 11
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 4
+push constant 50
+lt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+return
+label IF_FALSE1
+push local 4
+push constant 0
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 0
+return
+label IF_FALSE2
+push this 4
+push constant 10
+call Math.divide 2
+pop local 5
+push local 5
+push constant 1
+lt
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 1
+pop local 5
+label IF_FALSE3
+push local 2
+push local 3
+gt
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push local 0
+push constant 0
+gt
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push this 0
+push local 5
+add
+pop this 0
+goto IF_END5
+label IF_FALSE5
+push this 0
+push local 5
+sub
+pop this 0
+label IF_END5
+goto IF_END4
+label IF_FALSE4
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push this 1
+push local 5
+add
+pop this 1
+goto IF_END6
+label IF_FALSE6
+push this 1
+push local 5
+sub
+pop this 1
+label IF_END6
+label IF_END4
+push this 0
+push this 7
+lt
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push this 7
+pop this 0
+label IF_FALSE7
+push this 0
+push constant 480
+push this 7
+sub
+gt
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push constant 480
+push this 7
+sub
+pop this 0
+label IF_FALSE8
+push this 1
+push this 7
+lt
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push this 7
+pop this 1
+label IF_FALSE9
+push this 1
+push constant 224
+push this 7
+sub
+gt
+if-goto IF_TRUE10
+goto IF_FALSE10
+label IF_TRUE10
+push constant 224
+push this 7
+sub
+pop this 1
+label IF_FALSE10
+goto IF_END0
+label IF_FALSE0
+push local 4
+push this 7
+push constant 5
+add
+lt
+if-goto IF_TRUE11
+goto IF_FALSE11
+label IF_TRUE11
+push constant 0
+return
+label IF_FALSE11
+push local 4
+push constant 0
+eq
+if-goto IF_TRUE12
+goto IF_FALSE12
+label IF_TRUE12
+push constant 0
+return
+label IF_FALSE12
+push this 4
+push constant 10
+call Math.divide 2
+pop local 5
+push local 5
+push constant 1
+lt
+if-goto IF_TRUE13
+goto IF_FALSE13
+label IF_TRUE13
+push constant 1
+pop local 5
+label IF_FALSE13
+push local 2
+push local 3
+gt
+if-goto IF_TRUE14
+goto IF_FALSE14
+label IF_TRUE14
+push local 0
+push constant 0
+gt
+if-goto IF_TRUE15
+goto IF_FALSE15
+label IF_TRUE15
+push this 0
+push local 5
+add
+pop this 0
+goto IF_END15
+label IF_FALSE15
+push this 0
+push local 5
+sub
+pop this 0
+label IF_END15
+goto IF_END14
+label IF_FALSE14
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE16
+goto IF_FALSE16
+label IF_TRUE16
+push this 1
+push local 5
+add
+pop this 1
+goto IF_END16
+label IF_FALSE16
+push this 1
+push local 5
+sub
+pop this 1
+label IF_END16
+label IF_END14
+push this 0
+push constant 10
+neg
+lt
+if-goto IF_TRUE17
+goto IF_FALSE17
+label IF_TRUE17
+push constant 10
+neg
+pop this 0
+label IF_FALSE17
+push this 0
+push constant 490
+gt
+if-goto IF_TRUE18
+goto IF_FALSE18
+label IF_TRUE18
+push constant 490
+pop this 0
+label IF_FALSE18
+push this 1
+push constant 10
+neg
+lt
+if-goto IF_TRUE19
+goto IF_FALSE19
+label IF_TRUE19
+push constant 10
+neg
+pop this 1
+label IF_FALSE19
+push this 1
+push constant 234
+gt
+if-goto IF_TRUE20
+goto IF_FALSE20
+label IF_TRUE20
+push constant 234
+pop this 1
+label IF_FALSE20
+label IF_END0
+push constant 0
+return
+function Enemy.isTouching 2
+push argument 0
+pop pointer 0
+push this 0
+push argument 1
+sub
+call Math.abs 1
+pop local 0
+push this 1
+push argument 2
+sub
+call Math.abs 1
+pop local 1
+push local 0
+push this 7
+push constant 4
+add
+lt
+push local 1
+push this 7
+push constant 4
+add
+lt
+and
+return
+function Enemy.hit 6
+push argument 0
+pop pointer 0
+push this 2
+push argument 1
+sub
+pop this 2
+push this 2
+push constant 0
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+pop this 2
+label IF_FALSE0
+push constant 5
+pop this 9
+push this 0
+push argument 2
+sub
+pop local 0
+push this 1
+push argument 3
+sub
+pop local 1
+push local 0
+call Math.abs 1
+pop local 2
+push local 1
+call Math.abs 1
+pop local 3
+push local 2
+push local 3
+add
+push constant 0
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push local 2
+push local 3
+gt
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push local 0
+push constant 0
+gt
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 6
+pop local 4
+goto IF_END3
+label IF_FALSE3
+push constant 6
+neg
+pop local 4
+label IF_END3
+push constant 0
+pop local 5
+goto IF_END2
+label IF_FALSE2
+push constant 0
+pop local 4
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push constant 6
+pop local 5
+goto IF_END4
+label IF_FALSE4
+push constant 6
+neg
+pop local 5
+label IF_END4
+label IF_END2
+push this 11
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push this 0
+push local 4
+push constant 3
+call Math.divide 2
+add
+pop this 0
+push this 1
+push local 5
+push constant 3
+call Math.divide 2
+add
+pop this 1
+goto IF_END5
+label IF_FALSE5
+push this 0
+push local 4
+add
+pop this 0
+push this 1
+push local 5
+add
+pop this 1
+label IF_END5
+label IF_FALSE1
+push this 11
+push this 12
+not
+and
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push this 8
+push constant 3
+eq
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push this 2
+push constant 40
+lt
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push constant 0
+not
+pop this 12
+label IF_FALSE8
+label IF_FALSE7
+push this 8
+push constant 4
+eq
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push this 2
+push constant 80
+lt
+if-goto IF_TRUE10
+goto IF_FALSE10
+label IF_TRUE10
+push constant 0
+not
+pop this 12
+label IF_FALSE10
+label IF_FALSE9
+push this 8
+push constant 5
+eq
+if-goto IF_TRUE11
+goto IF_FALSE11
+label IF_TRUE11
+push this 2
+push constant 112
+lt
+if-goto IF_TRUE12
+goto IF_FALSE12
+label IF_TRUE12
+push constant 0
+not
+pop this 12
+label IF_FALSE12
+label IF_FALSE11
+push this 8
+push constant 6
+eq
+if-goto IF_TRUE13
+goto IF_FALSE13
+label IF_TRUE13
+push this 2
+push constant 150
+lt
+if-goto IF_TRUE14
+goto IF_FALSE14
+label IF_TRUE14
+push constant 0
+not
+pop this 12
+label IF_FALSE14
+label IF_FALSE13
+label IF_FALSE6
+push constant 0
+return
+function Enemy.tick 0
+push argument 0
+pop pointer 0
+push this 9
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 9
+push constant 1
+sub
+pop this 9
+label IF_FALSE0
+push this 10
+push constant 0
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push this 10
+push constant 1
+sub
+pop this 10
+push constant 0
+return
+label IF_FALSE1
+push constant 0
+not
+return
+function Enemy.didAttack 0
+push argument 0
+pop pointer 0
+push this 11
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 30
+pop this 10
+goto IF_END0
+label IF_FALSE0
+push constant 20
+pop this 10
+label IF_END0
+push constant 0
+return
+function Enemy.tickAbility 4
+push argument 0
+pop pointer 0
+push this 11
+not
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 1
+neg
+return
+label IF_FALSE0
+push this 2
+push constant 1
+lt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 1
+neg
+return
+label IF_FALSE1
+push this 13
+push constant 1
+sub
+pop this 13
+push this 13
+push constant 0
+gt
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 1
+neg
+return
+label IF_FALSE2
+push this 12
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 25
+pop local 1
+goto IF_END3
+label IF_FALSE3
+push constant 40
+pop local 1
+label IF_END3
+push constant 1
+neg
+pop local 0
+push this 8
+push constant 3
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push this 14
+push constant 1
+and
+push constant 0
+eq
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push this 12
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push constant 1
+pop local 0
+goto IF_END6
+label IF_FALSE6
+push constant 0
+pop local 0
+label IF_END6
+goto IF_END5
+label IF_FALSE5
+push constant 2
+pop local 0
+label IF_END5
+label IF_FALSE4
+push this 8
+push constant 4
+eq
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push this 14
+push constant 1
+and
+push constant 0
+eq
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push constant 2
+pop local 0
+goto IF_END8
+label IF_FALSE8
+push constant 4
+pop local 0
+label IF_END8
+push this 12
+push this 14
+push constant 3
+and
+push constant 2
+eq
+and
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push constant 1
+pop local 0
+label IF_FALSE9
+label IF_FALSE7
+push this 8
+push constant 5
+eq
+if-goto IF_TRUE10
+goto IF_FALSE10
+label IF_TRUE10
+push this 14
+push this 14
+push constant 3
+call Math.divide 2
+push constant 3
+call Math.multiply 2
+sub
+pop local 2
+push local 2
+push constant 0
+eq
+if-goto IF_TRUE11
+goto IF_FALSE11
+label IF_TRUE11
+push constant 3
+pop local 0
+label IF_FALSE11
+push local 2
+push constant 1
+eq
+if-goto IF_TRUE12
+goto IF_FALSE12
+label IF_TRUE12
+push constant 5
+pop local 0
+label IF_FALSE12
+push local 2
+push constant 2
+eq
+if-goto IF_TRUE13
+goto IF_FALSE13
+label IF_TRUE13
+push constant 6
+pop local 0
+label IF_FALSE13
+push this 12
+push this 14
+push constant 3
+and
+push constant 3
+eq
+and
+if-goto IF_TRUE14
+goto IF_FALSE14
+label IF_TRUE14
+push constant 1
+pop local 0
+label IF_FALSE14
+label IF_FALSE10
+push this 8
+push constant 6
+eq
+if-goto IF_TRUE15
+goto IF_FALSE15
+label IF_TRUE15
+push this 14
+push this 14
+push constant 6
+call Math.divide 2
+push constant 6
+call Math.multiply 2
+sub
+pop local 3
+push local 3
+push constant 0
+eq
+if-goto IF_TRUE16
+goto IF_FALSE16
+label IF_TRUE16
+push constant 1
+pop local 0
+label IF_FALSE16
+push local 3
+push constant 1
+eq
+if-goto IF_TRUE17
+goto IF_FALSE17
+label IF_TRUE17
+push constant 3
+pop local 0
+label IF_FALSE17
+push local 3
+push constant 2
+eq
+if-goto IF_TRUE18
+goto IF_FALSE18
+label IF_TRUE18
+push constant 4
+pop local 0
+label IF_FALSE18
+push local 3
+push constant 3
+eq
+if-goto IF_TRUE19
+goto IF_FALSE19
+label IF_TRUE19
+push constant 6
+pop local 0
+label IF_FALSE19
+push local 3
+push constant 4
+eq
+if-goto IF_TRUE20
+goto IF_FALSE20
+label IF_TRUE20
+push constant 5
+pop local 0
+label IF_FALSE20
+push local 3
+push constant 5
+eq
+if-goto IF_TRUE21
+goto IF_FALSE21
+label IF_TRUE21
+push constant 2
+pop local 0
+label IF_FALSE21
+label IF_FALSE15
+push this 14
+push constant 1
+add
+pop this 14
+push local 1
+push constant 15
+call RNG.range 1
+add
+pop this 13
+push this 15
+push constant 2
+add
+pop this 15
+push this 15
+push constant 15
+gt
+if-goto IF_TRUE22
+goto IF_FALSE22
+label IF_TRUE22
+push this 15
+push constant 16
+sub
+pop this 15
+label IF_FALSE22
+push local 0
+return
+function Enemy.getX 0
+push argument 0
+pop pointer 0
+push this 0
+return
+function Enemy.getY 0
+push argument 0
+pop pointer 0
+push this 1
+return
+function Enemy.getHP 0
+push argument 0
+pop pointer 0
+push this 2
+return
+function Enemy.getMaxHP 0
+push argument 0
+pop pointer 0
+push this 3
+return
+function Enemy.getType 0
+push argument 0
+pop pointer 0
+push this 8
+return
+function Enemy.getSize 0
+push argument 0
+pop pointer 0
+push this 7
+return
+function Enemy.getDamage 0
+push argument 0
+pop pointer 0
+push this 5
+return
+function Enemy.getXP 0
+push argument 0
+pop pointer 0
+push this 6
+return
+function Enemy.getSpiralOfs 0
+push argument 0
+pop pointer 0
+push this 15
+return
+function Enemy.isFlashing 0
+push argument 0
+pop pointer 0
+push this 9
+push constant 0
+gt
+return
+function Enemy.isDead 0
+push argument 0
+pop pointer 0
+push this 2
+push constant 1
+lt
+return
+function Enemy.getIsBoss 0
+push argument 0
+pop pointer 0
+push this 11
+return
+function Enemy.getPhase2 0
+push argument 0
+pop pointer 0
+push this 12
+return
+function Enemy.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return

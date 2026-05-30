@@ -1,0 +1,166 @@
+/** Player ninja with stamina, leveling, melee attack. */
+class Player {
+    field int x, y, dir;
+    field int hp, maxHp;
+    field int level, xp, xpNeeded;
+    field int atk, speed, atkRange;
+    field int atkCd, atkCdMax;
+    field int atkTimer, invTimer;
+    field int kills;
+    field int stamina, maxStam;
+    field int stamDrain, stamRegen;
+    field boolean exhausted;
+    field int regenDelay;
+
+    constructor Player new() {
+        let x = 240;
+        let y = 112;
+        let dir = 3;
+        let level = 1;
+        let kills = 0;
+        do applyStats();
+        let hp = maxHp;
+        let stamina = maxStam;
+        let xp = 0;
+        let atkCd = 0;
+        let atkTimer = 0;
+        let invTimer = 0;
+        let exhausted = false;
+        let regenDelay = 0;
+        return this;
+    }
+
+    method void applyStats() {
+        let maxHp = 12 + (level * 4);
+        let atk = 3 + ((level * 3) / 2);
+        let speed = 2 + (level / 10);
+        if (speed < 2) { let speed = 2; }
+        let atkRange = 22 + ((level / 3) * 3);
+        let atkCdMax = 18 - (level / 2);
+        if (atkCdMax < 8) { let atkCdMax = 8; }
+        let maxStam = 100 + (level * 5);
+        let stamDrain = 1;
+        let stamRegen = 2 + (level / 4);
+        let xpNeeded = 50 + (level * 35);
+        return;
+    }
+
+    method void update(int dx, int dy) {
+        var int spdMult, moveX, moveY;
+
+        if (atkCd > 0) { let atkCd = atkCd - 1; }
+        if (atkTimer > 0) { let atkTimer = atkTimer - 1; }
+        if (invTimer > 0) { let invTimer = invTimer - 1; }
+
+        // Stamina logic
+        if ((~(dx = 0)) | (~(dy = 0))) {
+            if (~exhausted) {
+                let stamina = stamina - stamDrain;
+                if (stamina < 1) {
+                    let stamina = 0;
+                    let exhausted = true;
+                    let regenDelay = 10;
+                }
+            }
+        } else {
+            if (regenDelay > 0) {
+                let regenDelay = regenDelay - 1;
+            } else {
+                let stamina = stamina + stamRegen;
+                if (stamina > maxStam) { let stamina = maxStam; }
+                if (exhausted & (stamina > (maxStam / 4))) {
+                    let exhausted = false;
+                }
+            }
+        }
+
+        // Movement with speed penalty when exhausted
+        if (exhausted) {
+            let spdMult = Math.max(1, speed / 2);
+        } else {
+            let spdMult = speed;
+        }
+
+        let x = x + (dx * spdMult);
+        let y = y + (dy * spdMult);
+        if (x < 8)   { let x = 8; }
+        if (x > 472)  { let x = 472; }
+        if (y < 8)   { let y = 8; }
+        if (y > 216)  { let y = 216; }
+
+        if (dx > 0) { let dir = 3; }
+        if (dx < 0) { let dir = 2; }
+        if (dy > 0) { let dir = 1; }
+        if (dy < 0) { let dir = 0; }
+        return;
+    }
+
+    method boolean attack() {
+        if (atkCd > 0) { return false; }
+        let atkCd = atkCdMax;
+        let atkTimer = 5;
+        return true;
+    }
+
+    method void takeDamage(int dmg) {
+        if (invTimer > 0) { return; }
+        let hp = hp - dmg;
+        if (hp < 0) { let hp = 0; }
+        let invTimer = 20;
+        return;
+    }
+
+    method void gainXP(int amount) {
+        let xp = xp + amount;
+        while (xp > (xpNeeded - 1)) {
+            let xp = xp - xpNeeded;
+            let level = level + 1;
+            do applyStats();
+            let hp = maxHp;
+            let stamina = maxStam;
+            let exhausted = false;
+        }
+        return;
+    }
+
+    method void addKill() { let kills = kills + 1; return; }
+
+    method boolean hitCheck(int ex, int ey, int esz) {
+        var int ddx, ddy, dist, range2;
+        if (atkTimer < 1) { return false; }
+        let ddx = ex - x;
+        let ddy = ey - y;
+        let dist = Math.max(Math.abs(ddx), Math.abs(ddy));
+        let range2 = atkRange + esz;
+        if (dist > range2) { return false; }
+        if (dir = 0) { return (ddy < 1); }
+        if (dir = 1) { return (ddy > -1); }
+        if (dir = 2) { return (ddx < 1); }
+        if (dir = 3) { return (ddx > -1); }
+        return false;
+    }
+
+    method int getX() { return x; }
+    method int getY() { return y; }
+    method int getDir() { return dir; }
+    method int getHP() { return hp; }
+    method int getMaxHP() { return maxHp; }
+    method int getLevel() { return level; }
+    method int getXP() { return xp; }
+    method int getXPNeeded() { return xpNeeded; }
+    method int getATK() { return atk; }
+    method int getRange() { return atkRange; }
+    method int getKills() { return kills; }
+    method int getStamina() { return stamina; }
+    method int getMaxStam() { return maxStam; }
+    method boolean isExhausted() { return exhausted; }
+    method boolean isAttacking() { return (atkTimer > 0); }
+    method boolean isInvincible() { return (invTimer > 0); }
+    method boolean isAlive() { return (hp > 0); }
+    method int getInvTimer() { return invTimer; }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

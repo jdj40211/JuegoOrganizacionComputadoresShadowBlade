@@ -1,0 +1,896 @@
+function Bullet.init 0
+push constant 60
+pop static 0
+push constant 60
+call Array.new 1
+pop static 1
+push constant 60
+call Array.new 1
+pop static 2
+push constant 60
+call Array.new 1
+pop static 3
+push constant 60
+call Array.new 1
+pop static 4
+push constant 60
+call Array.new 1
+pop static 5
+push constant 60
+call Array.new 1
+pop static 6
+push constant 0
+pop static 7
+push constant 0
+return
+function Bullet.add 0
+push static 7
+push constant 58
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+return
+label IF_FALSE0
+push static 7
+push static 1
+add
+push argument 0
+push constant 10
+call Math.multiply 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push static 2
+add
+push argument 1
+push constant 10
+call Math.multiply 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push static 3
+add
+push argument 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push static 4
+add
+push argument 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push static 5
+add
+push argument 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push static 6
+add
+push argument 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 7
+push constant 1
+add
+pop static 7
+push constant 0
+return
+function Bullet.spawnBurst 4
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push argument 2
+lt
+not
+if-goto WHILE_END0
+push argument 4
+push local 0
+push constant 16
+call Math.multiply 2
+push argument 2
+call Math.divide 2
+add
+pop local 1
+label WHILE_EXP1
+push local 1
+push constant 15
+gt
+not
+if-goto WHILE_END1
+push local 1
+push constant 16
+sub
+pop local 1
+goto WHILE_EXP1
+label WHILE_END1
+label WHILE_EXP2
+push local 1
+push constant 0
+lt
+not
+if-goto WHILE_END2
+push local 1
+push constant 16
+add
+pop local 1
+goto WHILE_EXP2
+label WHILE_END2
+push local 1
+call Trig.cos 1
+push argument 3
+call Math.multiply 2
+push constant 10
+call Math.divide 2
+pop local 2
+push local 1
+call Trig.sin 1
+push argument 3
+call Math.multiply 2
+push constant 10
+call Math.divide 2
+pop local 3
+push argument 0
+push argument 1
+push local 2
+push local 3
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Bullet.spawnAimed 9
+push argument 2
+push argument 0
+sub
+pop local 0
+push argument 3
+push argument 1
+sub
+pop local 1
+push local 0
+call Math.abs 1
+pop local 2
+push local 1
+call Math.abs 1
+pop local 3
+push local 2
+push local 3
+call Math.max 2
+pop local 4
+push local 4
+push constant 0
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 1
+pop local 4
+label IF_FALSE0
+push local 0
+push argument 4
+call Math.multiply 2
+push local 4
+call Math.divide 2
+pop local 5
+push local 1
+push argument 4
+call Math.multiply 2
+push local 4
+call Math.divide 2
+pop local 6
+push argument 0
+push argument 1
+push local 5
+push local 6
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+push local 2
+push local 3
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push local 5
+pop local 7
+push local 6
+push argument 4
+push constant 3
+call Math.divide 2
+sub
+pop local 8
+push argument 0
+push argument 1
+push local 7
+push local 8
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+push local 6
+push argument 4
+push constant 3
+call Math.divide 2
+add
+pop local 8
+push argument 0
+push argument 1
+push local 7
+push local 8
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+goto IF_END1
+label IF_FALSE1
+push local 5
+push argument 4
+push constant 3
+call Math.divide 2
+sub
+pop local 7
+push local 6
+pop local 8
+push argument 0
+push argument 1
+push local 7
+push local 8
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+push local 5
+push argument 4
+push constant 3
+call Math.divide 2
+add
+pop local 7
+push argument 0
+push argument 1
+push local 7
+push local 8
+push constant 80
+push constant 0
+call Bullet.add 6
+pop temp 0
+label IF_END1
+push constant 0
+return
+function Bullet.spawnSpiral 5
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push constant 12
+lt
+not
+if-goto WHILE_END0
+push argument 3
+push local 0
+push constant 5
+call Math.multiply 2
+push constant 4
+call Math.divide 2
+add
+pop local 1
+label WHILE_EXP1
+push local 1
+push constant 15
+gt
+not
+if-goto WHILE_END1
+push local 1
+push constant 16
+sub
+pop local 1
+goto WHILE_EXP1
+label WHILE_END1
+label WHILE_EXP2
+push local 1
+push constant 0
+lt
+not
+if-goto WHILE_END2
+push local 1
+push constant 16
+add
+pop local 1
+goto WHILE_EXP2
+label WHILE_END2
+push local 1
+call Trig.cos 1
+push argument 2
+call Math.multiply 2
+push constant 10
+call Math.divide 2
+pop local 2
+push local 1
+call Trig.sin 1
+push argument 2
+call Math.multiply 2
+push constant 10
+call Math.divide 2
+pop local 3
+push local 0
+push constant 3
+call Math.multiply 2
+pop local 4
+push argument 0
+push argument 1
+push local 2
+push local 3
+push constant 80
+push local 4
+call Bullet.add 6
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Bullet.spawnCross 3
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push constant 4
+lt
+not
+if-goto WHILE_END0
+push constant 0
+pop local 1
+label WHILE_EXP1
+push local 1
+push constant 3
+lt
+not
+if-goto WHILE_END1
+push argument 2
+push local 1
+push constant 3
+call Math.multiply 2
+add
+pop local 2
+push local 0
+push constant 0
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push argument 0
+push argument 1
+push constant 0
+push local 2
+neg
+push constant 70
+push local 1
+push constant 4
+call Math.multiply 2
+call Bullet.add 6
+pop temp 0
+label IF_FALSE0
+push local 0
+push constant 1
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push argument 0
+push argument 1
+push local 2
+push constant 0
+push constant 70
+push local 1
+push constant 4
+call Math.multiply 2
+call Bullet.add 6
+pop temp 0
+label IF_FALSE1
+push local 0
+push constant 2
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push argument 0
+push argument 1
+push constant 0
+push local 2
+push constant 70
+push local 1
+push constant 4
+call Math.multiply 2
+call Bullet.add 6
+pop temp 0
+label IF_FALSE2
+push local 0
+push constant 3
+eq
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push argument 0
+push argument 1
+push local 2
+neg
+push constant 0
+push constant 70
+push local 1
+push constant 4
+call Math.multiply 2
+call Bullet.add 6
+pop temp 0
+label IF_FALSE3
+push local 1
+push constant 1
+add
+pop local 1
+goto WHILE_EXP1
+label WHILE_END1
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Bullet.spawnRain 2
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push argument 0
+lt
+not
+if-goto WHILE_END0
+push constant 20
+push constant 440
+call RNG.range 1
+add
+pop local 1
+push local 1
+push constant 0
+push constant 2
+neg
+push constant 2
+call RNG.between 2
+push argument 1
+push constant 70
+push local 0
+push constant 5
+call Math.multiply 2
+call Bullet.add 6
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Bullet.update 6
+push constant 0
+pop local 5
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push static 7
+lt
+not
+if-goto WHILE_END0
+push local 0
+push static 6
+add
+pop pointer 1
+push that 0
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 0
+push static 6
+add
+push local 0
+push static 6
+add
+pop pointer 1
+push that 0
+push constant 1
+sub
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 1
+add
+pop local 0
+goto IF_END0
+label IF_FALSE0
+push local 0
+push static 1
+add
+push local 0
+push static 1
+add
+pop pointer 1
+push that 0
+push local 0
+push static 3
+add
+pop pointer 1
+push that 0
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 2
+add
+push local 0
+push static 2
+add
+pop pointer 1
+push that 0
+push local 0
+push static 4
+add
+pop pointer 1
+push that 0
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 5
+add
+push local 0
+push static 5
+add
+pop pointer 1
+push that 0
+push constant 1
+sub
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 1
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+pop local 1
+push local 0
+push static 2
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+pop local 2
+push local 0
+push static 5
+add
+pop pointer 1
+push that 0
+push constant 1
+lt
+push local 1
+push constant 15
+neg
+lt
+or
+push local 1
+push constant 495
+gt
+or
+push local 2
+push constant 15
+neg
+lt
+or
+push local 2
+push constant 239
+gt
+or
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push static 7
+push constant 1
+sub
+pop static 7
+push local 0
+push static 7
+lt
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push local 0
+push static 1
+add
+push static 7
+push static 1
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 2
+add
+push static 7
+push static 2
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 3
+add
+push static 7
+push static 3
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 4
+add
+push static 7
+push static 4
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 5
+add
+push static 7
+push static 5
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 6
+add
+push static 7
+push static 6
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_FALSE2
+goto IF_END1
+label IF_FALSE1
+push local 1
+push argument 0
+sub
+call Math.abs 1
+pop local 3
+push local 2
+push argument 1
+sub
+call Math.abs 1
+pop local 4
+push local 3
+push constant 6
+lt
+push local 4
+push constant 6
+lt
+and
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push local 5
+push constant 2
+add
+pop local 5
+push static 7
+push constant 1
+sub
+pop static 7
+push local 0
+push static 7
+lt
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push local 0
+push static 1
+add
+push static 7
+push static 1
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 2
+add
+push static 7
+push static 2
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 3
+add
+push static 7
+push static 3
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 4
+add
+push static 7
+push static 4
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 5
+add
+push static 7
+push static 5
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push static 6
+add
+push static 7
+push static 6
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_FALSE4
+goto IF_END3
+label IF_FALSE3
+push local 0
+push constant 1
+add
+pop local 0
+label IF_END3
+label IF_END1
+label IF_END0
+goto WHILE_EXP0
+label WHILE_END0
+push local 5
+return
+function Bullet.clearAll 0
+push constant 0
+pop static 7
+push constant 0
+return
+function Bullet.getCount 0
+push static 7
+return
+function Bullet.getScreenX 0
+push argument 0
+push static 1
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+return
+function Bullet.getScreenY 0
+push argument 0
+push static 2
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+return
+function Bullet.isDelayed 0
+push argument 0
+push static 6
+add
+pop pointer 1
+push that 0
+push constant 0
+gt
+return
+function Bullet.dispose 0
+push static 1
+call Array.dispose 1
+pop temp 0
+push static 2
+call Array.dispose 1
+pop temp 0
+push static 3
+call Array.dispose 1
+pop temp 0
+push static 4
+call Array.dispose 1
+pop temp 0
+push static 5
+call Array.dispose 1
+pop temp 0
+push static 6
+call Array.dispose 1
+pop temp 0
+push constant 0
+return

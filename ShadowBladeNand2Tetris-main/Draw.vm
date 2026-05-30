@@ -1,0 +1,2116 @@
+function Draw.init 0
+push constant 16
+pop static 0
+push constant 16
+pop static 1
+push constant 480
+pop static 2
+push constant 224
+pop static 3
+push constant 6
+call String.new 1
+pop static 11
+push constant 2
+call String.new 1
+push constant 72
+call String.appendChar 2
+push constant 80
+call String.appendChar 2
+pop static 4
+push constant 2
+call String.new 1
+push constant 88
+call String.appendChar 2
+push constant 80
+call String.appendChar 2
+pop static 5
+push constant 3
+call String.new 1
+push constant 83
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+pop static 6
+push constant 4
+call String.new 1
+push constant 83
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 33
+call String.appendChar 2
+pop static 7
+push constant 2
+call String.new 1
+push constant 76
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+pop static 8
+push constant 4
+call String.new 1
+push constant 65
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 75
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+pop static 9
+push constant 1
+call String.new 1
+push constant 87
+call String.appendChar 2
+pop static 10
+push constant 5
+call String.new 1
+push constant 87
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 86
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+pop static 12
+push constant 19
+call String.new 1
+push constant 33
+call String.appendChar 2
+push constant 33
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 66
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 83
+call String.appendChar 2
+push constant 83
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 73
+call String.appendChar 2
+push constant 78
+call String.appendChar 2
+push constant 67
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 77
+call String.appendChar 2
+push constant 73
+call String.appendChar 2
+push constant 78
+call String.appendChar 2
+push constant 71
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 33
+call String.appendChar 2
+push constant 33
+call String.appendChar 2
+pop static 13
+push constant 6
+call String.new 1
+push constant 76
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 86
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 76
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+pop static 14
+push constant 1
+call String.new 1
+push constant 33
+call String.appendChar 2
+pop static 15
+push constant 12
+call String.new 1
+push constant 83
+call String.appendChar 2
+push constant 72
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 68
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 87
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 66
+call String.appendChar 2
+push constant 76
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 68
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+pop static 16
+push constant 22
+call String.new 1
+push constant 78
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 100
+call String.appendChar 2
+push constant 50
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 99
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 82
+call String.appendChar 2
+push constant 80
+call String.appendChar 2
+push constant 71
+call String.appendChar 2
+pop static 17
+push constant 28
+call String.new 1
+push constant 65
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 119
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 77
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 40
+call String.appendChar 2
+push constant 99
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 109
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 41
+call String.appendChar 2
+pop static 18
+push constant 14
+call String.new 1
+push constant 83
+call String.appendChar 2
+push constant 112
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 99
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 99
+call String.appendChar 2
+push constant 107
+call String.appendChar 2
+pop static 19
+push constant 28
+call String.new 1
+push constant 83
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 100
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 103
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 109
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+pop static 20
+push constant 29
+call String.new 1
+push constant 75
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 109
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 98
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 44
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 103
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 88
+call String.appendChar 2
+push constant 80
+call String.appendChar 2
+push constant 44
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 117
+call String.appendChar 2
+push constant 112
+call String.appendChar 2
+push constant 46
+call String.appendChar 2
+pop static 21
+push constant 33
+call String.new 1
+push constant 69
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 53
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 119
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 66
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 83
+call String.appendChar 2
+push constant 83
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 119
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 104
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 98
+call String.appendChar 2
+push constant 117
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 33
+call String.appendChar 2
+pop static 22
+push constant 22
+call String.new 1
+push constant 80
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 107
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+pop static 23
+push constant 8
+call String.new 1
+push constant 68
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 70
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 68
+call String.appendChar 2
+pop static 24
+push constant 7
+call String.new 1
+push constant 76
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+pop static 25
+push constant 7
+call String.new 1
+push constant 87
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 118
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+pop static 26
+push constant 7
+call String.new 1
+push constant 75
+call String.appendChar 2
+push constant 105
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 108
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 58
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+pop static 27
+push constant 22
+call String.new 1
+push constant 80
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 115
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 97
+call String.appendChar 2
+push constant 110
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 107
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 111
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 101
+call String.appendChar 2
+push constant 116
+call String.appendChar 2
+push constant 114
+call String.appendChar 2
+push constant 121
+call String.appendChar 2
+pop static 28
+push constant 0
+return
+function Draw.printNum 0
+push static 11
+push argument 0
+call String.setInt 2
+pop temp 0
+push static 11
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+function Draw.clearScreen 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 0
+push constant 0
+push constant 511
+push constant 255
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function Draw.clearArena 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push static 0
+push static 1
+push static 0
+push static 2
+add
+push constant 1
+sub
+push static 1
+push static 3
+add
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function Draw.drawBorder 0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push static 0
+push constant 1
+sub
+push static 1
+push constant 1
+sub
+push static 0
+push static 2
+add
+push static 1
+push constant 1
+sub
+call Screen.drawLine 4
+pop temp 0
+push static 0
+push constant 1
+sub
+push static 1
+push static 3
+add
+push static 0
+push static 2
+add
+push static 1
+push static 3
+add
+call Screen.drawLine 4
+pop temp 0
+push static 0
+push constant 1
+sub
+push static 1
+push constant 1
+sub
+push static 0
+push constant 1
+sub
+push static 1
+push static 3
+add
+call Screen.drawLine 4
+pop temp 0
+push static 0
+push static 2
+add
+push static 1
+push constant 1
+sub
+push static 0
+push static 2
+add
+push static 1
+push static 3
+add
+call Screen.drawLine 4
+pop temp 0
+push constant 0
+return
+function Draw.drawPlayer 4
+push argument 5
+push argument 6
+push constant 2
+and
+push constant 0
+eq
+and
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+return
+label IF_FALSE0
+push static 0
+push argument 0
+add
+pop local 0
+push static 1
+push argument 1
+add
+pop local 1
+push local 0
+push static 0
+lt
+push local 0
+push static 0
+push static 2
+add
+push constant 8
+sub
+gt
+or
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+return
+label IF_FALSE1
+push local 1
+push static 1
+lt
+push local 1
+push static 1
+push static 3
+add
+push constant 8
+sub
+gt
+or
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 0
+return
+label IF_FALSE2
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 4
+sub
+push local 1
+push constant 5
+sub
+push local 0
+push constant 3
+add
+push local 1
+push constant 4
+add
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 3
+sub
+push local 1
+push constant 8
+sub
+push local 0
+push constant 2
+add
+push local 1
+push constant 5
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 3
+sub
+push local 1
+push constant 7
+sub
+push local 0
+push constant 2
+add
+push local 1
+push constant 6
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 2
+sub
+push local 1
+push constant 7
+sub
+call Screen.drawPixel 2
+pop temp 0
+push local 0
+push constant 1
+add
+push local 1
+push constant 7
+sub
+call Screen.drawPixel 2
+pop temp 0
+push argument 3
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push argument 2
+push constant 0
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push local 0
+pop local 2
+push local 1
+push argument 4
+sub
+pop local 3
+label IF_FALSE4
+push argument 2
+push constant 1
+eq
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push local 0
+pop local 2
+push local 1
+push argument 4
+add
+pop local 3
+label IF_FALSE5
+push argument 2
+push constant 2
+eq
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push local 0
+push argument 4
+sub
+pop local 2
+push local 1
+pop local 3
+label IF_FALSE6
+push argument 2
+push constant 3
+eq
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push local 0
+push argument 4
+add
+pop local 2
+push local 1
+pop local 3
+label IF_FALSE7
+push local 2
+push static 0
+lt
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push static 0
+pop local 2
+label IF_FALSE8
+push local 2
+push static 0
+push static 2
+add
+push constant 1
+sub
+gt
+if-goto IF_TRUE9
+goto IF_FALSE9
+label IF_TRUE9
+push static 0
+push static 2
+add
+push constant 1
+sub
+pop local 2
+label IF_FALSE9
+push local 3
+push static 1
+lt
+if-goto IF_TRUE10
+goto IF_FALSE10
+label IF_TRUE10
+push static 1
+pop local 3
+label IF_FALSE10
+push local 3
+push static 1
+push static 3
+add
+push constant 1
+sub
+gt
+if-goto IF_TRUE11
+goto IF_FALSE11
+label IF_TRUE11
+push static 1
+push static 3
+add
+push constant 1
+sub
+pop local 3
+label IF_FALSE11
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push local 1
+push local 2
+push local 3
+call Screen.drawLine 4
+pop temp 0
+label IF_FALSE3
+push constant 0
+return
+function Draw.drawExhaust 2
+push static 0
+push argument 0
+add
+pop local 0
+push static 1
+push argument 1
+add
+push constant 12
+sub
+pop local 1
+push local 1
+push static 1
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+return
+label IF_FALSE0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 2
+sub
+push local 1
+push constant 2
+sub
+push local 0
+push constant 2
+add
+push local 1
+push constant 2
+add
+call Screen.drawLine 4
+pop temp 0
+push local 0
+push constant 2
+add
+push local 1
+push constant 2
+sub
+push local 0
+push constant 2
+sub
+push local 1
+push constant 2
+add
+call Screen.drawLine 4
+pop temp 0
+push constant 0
+return
+function Draw.drawEnemy 2
+push static 0
+push argument 0
+add
+pop local 0
+push static 1
+push argument 1
+add
+pop local 1
+push local 0
+push static 0
+push argument 3
+sub
+lt
+push local 0
+push static 0
+push static 2
+add
+push argument 3
+add
+gt
+or
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+return
+label IF_FALSE0
+push local 1
+push static 1
+push argument 3
+sub
+lt
+push local 1
+push static 1
+push static 3
+add
+push argument 3
+add
+gt
+or
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+return
+label IF_FALSE1
+push argument 2
+push constant 0
+eq
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push local 1
+push argument 3
+call Screen.drawCircle 3
+pop temp 0
+push argument 4
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push local 1
+push argument 3
+push constant 1
+add
+call Screen.drawCircle 3
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push local 0
+push local 1
+push argument 3
+call Screen.drawCircle 3
+pop temp 0
+label IF_FALSE3
+push constant 0
+return
+label IF_FALSE2
+push argument 2
+push constant 1
+eq
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+add
+push local 1
+push argument 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+push argument 4
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 2
+sub
+push local 1
+push constant 2
+sub
+push local 0
+push constant 1
+sub
+push local 1
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 1
+add
+push local 1
+push constant 2
+sub
+push local 0
+push constant 2
+add
+push local 1
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 1
+sub
+push local 1
+push constant 1
+add
+push local 0
+push constant 1
+add
+push local 1
+push constant 2
+add
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+label IF_FALSE4
+push argument 2
+push constant 2
+eq
+if-goto IF_TRUE5
+goto IF_FALSE5
+label IF_TRUE5
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push local 1
+push local 0
+push argument 3
+add
+push local 1
+push argument 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push argument 3
+push constant 2
+call Math.divide 2
+sub
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+push constant 2
+call Math.divide 2
+add
+push local 1
+call Screen.drawRectangle 4
+pop temp 0
+push argument 4
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 2
+sub
+push local 1
+call Screen.drawPixel 2
+pop temp 0
+push local 0
+push constant 2
+add
+push local 1
+call Screen.drawPixel 2
+pop temp 0
+push constant 0
+return
+label IF_FALSE5
+push argument 2
+push constant 2
+gt
+if-goto IF_TRUE6
+goto IF_FALSE6
+label IF_TRUE6
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+add
+push local 1
+push argument 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+push argument 4
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push constant 3
+add
+push local 1
+push argument 3
+sub
+push constant 3
+add
+push local 0
+push argument 3
+add
+push constant 3
+sub
+push local 1
+push argument 3
+add
+push constant 3
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 4
+sub
+push local 1
+push constant 3
+sub
+push local 0
+push constant 2
+sub
+push local 1
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 2
+add
+push local 1
+push constant 3
+sub
+push local 0
+push constant 4
+add
+push local 1
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push argument 5
+if-goto IF_TRUE7
+goto IF_FALSE7
+label IF_TRUE7
+push argument 4
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push constant 3
+sub
+push local 1
+push constant 2
+add
+push local 0
+push constant 3
+add
+push local 1
+push constant 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE7
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+sub
+push constant 3
+sub
+push local 1
+push argument 3
+sub
+push constant 5
+sub
+call Screen.drawLine 4
+pop temp 0
+push local 0
+push argument 3
+add
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+add
+push constant 3
+add
+push local 1
+push argument 3
+sub
+push constant 5
+sub
+call Screen.drawLine 4
+pop temp 0
+push argument 5
+if-goto IF_TRUE8
+goto IF_FALSE8
+label IF_TRUE8
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 0
+push argument 3
+sub
+push constant 2
+sub
+push local 1
+push argument 3
+sub
+push constant 2
+sub
+push local 0
+push argument 3
+add
+push constant 2
+add
+push local 1
+push argument 3
+sub
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push argument 3
+sub
+push constant 2
+sub
+push local 1
+push argument 3
+add
+push constant 1
+add
+push local 0
+push argument 3
+add
+push constant 2
+add
+push local 1
+push argument 3
+add
+push constant 2
+add
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push argument 3
+sub
+push constant 2
+sub
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+sub
+push constant 1
+sub
+push local 1
+push argument 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push argument 3
+add
+push constant 1
+add
+push local 1
+push argument 3
+sub
+push local 0
+push argument 3
+add
+push constant 2
+add
+push local 1
+push argument 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE8
+label IF_FALSE6
+push constant 0
+return
+function Draw.drawBossBar 2
+push constant 200
+pop local 0
+push argument 0
+push local 0
+call Math.multiply 2
+push argument 1
+call Math.divide 2
+pop local 1
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 156
+push constant 2
+push constant 356
+push constant 8
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 157
+push constant 3
+push constant 355
+push constant 7
+call Screen.drawRectangle 4
+pop temp 0
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 157
+push constant 3
+push constant 156
+push local 1
+add
+push constant 7
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE0
+push argument 2
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 150
+push constant 5
+call Screen.drawPixel 2
+pop temp 0
+push constant 362
+push constant 5
+call Screen.drawPixel 2
+pop temp 0
+label IF_FALSE1
+push constant 0
+return
+function Draw.drawBullets 3
+push constant 0
+pop local 0
+label WHILE_EXP0
+push local 0
+push argument 0
+lt
+not
+if-goto WHILE_END0
+push local 0
+call Bullet.isDelayed 1
+not
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push static 0
+push local 0
+call Bullet.getScreenX 1
+add
+pop local 1
+push static 1
+push local 0
+call Bullet.getScreenY 1
+add
+pop local 2
+push local 1
+push static 0
+push constant 3
+sub
+gt
+push local 1
+push static 0
+push static 2
+add
+push constant 3
+add
+lt
+and
+push local 2
+push static 1
+push constant 3
+sub
+gt
+and
+push local 2
+push static 1
+push static 3
+add
+push constant 3
+add
+lt
+and
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push local 1
+push constant 2
+sub
+push local 2
+push constant 2
+sub
+push local 1
+push constant 2
+add
+push local 2
+push constant 2
+add
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE1
+label IF_FALSE0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE_EXP0
+label WHILE_END0
+push constant 0
+return
+function Draw.drawHUD 3
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 0
+push constant 242
+push constant 511
+push constant 255
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 2
+push constant 244
+push constant 152
+push constant 250
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 3
+push constant 245
+push constant 151
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+push argument 0
+push constant 148
+call Math.multiply 2
+push argument 1
+call Math.divide 2
+pop local 0
+push local 0
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 3
+push constant 245
+push constant 2
+push local 0
+add
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 180
+push constant 244
+push constant 330
+push constant 250
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 181
+push constant 245
+push constant 329
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+push argument 2
+push constant 148
+call Math.multiply 2
+push argument 3
+call Math.divide 2
+pop local 1
+push local 1
+push constant 0
+gt
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 181
+push constant 245
+push constant 180
+push local 1
+add
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+label IF_FALSE1
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push constant 358
+push constant 244
+push constant 508
+push constant 250
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push constant 359
+push constant 245
+push constant 507
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+push argument 4
+push constant 148
+call Math.multiply 2
+push argument 5
+call Math.divide 2
+pop local 2
+push local 2
+push constant 0
+gt
+if-goto IF_TRUE2
+goto IF_FALSE2
+label IF_TRUE2
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push argument 6
+if-goto IF_TRUE3
+goto IF_FALSE3
+label IF_TRUE3
+push constant 359
+push constant 246
+push constant 358
+push local 2
+add
+push constant 248
+call Screen.drawRectangle 4
+pop temp 0
+goto IF_END3
+label IF_FALSE3
+push constant 359
+push constant 245
+push constant 358
+push local 2
+add
+push constant 249
+call Screen.drawRectangle 4
+pop temp 0
+label IF_END3
+label IF_FALSE2
+push constant 22
+push constant 0
+call Output.moveCursor 2
+pop temp 0
+push static 4
+call Output.printString 1
+pop temp 0
+push constant 22
+push constant 23
+call Output.moveCursor 2
+pop temp 0
+push static 5
+call Output.printString 1
+pop temp 0
+push constant 22
+push constant 45
+call Output.moveCursor 2
+pop temp 0
+push argument 6
+if-goto IF_TRUE4
+goto IF_FALSE4
+label IF_TRUE4
+push static 7
+call Output.printString 1
+pop temp 0
+goto IF_END4
+label IF_FALSE4
+push static 6
+call Output.printString 1
+pop temp 0
+label IF_END4
+push constant 0
+push constant 0
+call Output.moveCursor 2
+pop temp 0
+push static 8
+call Output.printString 1
+pop temp 0
+push argument 7
+call Draw.printNum 1
+pop temp 0
+push constant 0
+push constant 6
+call Output.moveCursor 2
+pop temp 0
+push static 9
+call Output.printString 1
+pop temp 0
+push argument 9
+call Draw.printNum 1
+pop temp 0
+push constant 0
+push constant 25
+call Output.moveCursor 2
+pop temp 0
+push static 10
+call Output.printString 1
+pop temp 0
+push argument 8
+call Draw.printNum 1
+pop temp 0
+push constant 0
+return
+function Draw.drawWaveText 0
+push constant 10
+push constant 26
+call Output.moveCursor 2
+pop temp 0
+push static 12
+call Output.printString 1
+pop temp 0
+push argument 0
+call Draw.printNum 1
+pop temp 0
+push constant 0
+return
+function Draw.drawBossWarning 0
+push constant 10
+push constant 20
+call Output.moveCursor 2
+pop temp 0
+push static 13
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+function Draw.drawLevelUp 0
+push constant 9
+push constant 24
+call Output.moveCursor 2
+pop temp 0
+push static 14
+call Output.printString 1
+pop temp 0
+push argument 0
+call Draw.printNum 1
+pop temp 0
+push static 15
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+function Draw.drawGameOver 0
+call Draw.clearScreen 0
+pop temp 0
+push constant 8
+push constant 24
+call Output.moveCursor 2
+pop temp 0
+push static 24
+call Output.printString 1
+pop temp 0
+push constant 10
+push constant 20
+call Output.moveCursor 2
+pop temp 0
+push static 25
+call Output.printString 1
+pop temp 0
+push argument 0
+call Draw.printNum 1
+pop temp 0
+push constant 11
+push constant 20
+call Output.moveCursor 2
+pop temp 0
+push static 26
+call Output.printString 1
+pop temp 0
+push argument 1
+call Draw.printNum 1
+pop temp 0
+push constant 12
+push constant 20
+call Output.moveCursor 2
+pop temp 0
+push static 27
+call Output.printString 1
+pop temp 0
+push argument 2
+call Draw.printNum 1
+pop temp 0
+push constant 15
+push constant 16
+call Output.moveCursor 2
+pop temp 0
+push static 28
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+function Draw.drawTitle 0
+call Draw.clearScreen 0
+pop temp 0
+push constant 5
+push constant 20
+call Output.moveCursor 2
+pop temp 0
+push static 16
+call Output.printString 1
+pop temp 0
+push constant 7
+push constant 16
+call Output.moveCursor 2
+pop temp 0
+push static 17
+call Output.printString 1
+pop temp 0
+push constant 10
+push constant 14
+call Output.moveCursor 2
+pop temp 0
+push static 18
+call Output.printString 1
+pop temp 0
+push constant 11
+push constant 14
+call Output.moveCursor 2
+pop temp 0
+push static 19
+call Output.printString 1
+pop temp 0
+push constant 12
+push constant 14
+call Output.moveCursor 2
+pop temp 0
+push static 20
+call Output.printString 1
+pop temp 0
+push constant 14
+push constant 12
+call Output.moveCursor 2
+pop temp 0
+push static 21
+call Output.printString 1
+pop temp 0
+push constant 15
+push constant 12
+call Output.moveCursor 2
+pop temp 0
+push static 22
+call Output.printString 1
+pop temp 0
+push constant 18
+push constant 16
+call Output.moveCursor 2
+pop temp 0
+push static 23
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+function Draw.dispose 0
+push static 4
+call String.dispose 1
+pop temp 0
+push static 5
+call String.dispose 1
+pop temp 0
+push static 6
+call String.dispose 1
+pop temp 0
+push static 7
+call String.dispose 1
+pop temp 0
+push static 8
+call String.dispose 1
+pop temp 0
+push static 9
+call String.dispose 1
+pop temp 0
+push static 10
+call String.dispose 1
+pop temp 0
+push static 11
+call String.dispose 1
+pop temp 0
+push static 12
+call String.dispose 1
+pop temp 0
+push static 13
+call String.dispose 1
+pop temp 0
+push static 14
+call String.dispose 1
+pop temp 0
+push static 15
+call String.dispose 1
+pop temp 0
+push static 16
+call String.dispose 1
+pop temp 0
+push static 17
+call String.dispose 1
+pop temp 0
+push static 18
+call String.dispose 1
+pop temp 0
+push static 19
+call String.dispose 1
+pop temp 0
+push static 20
+call String.dispose 1
+pop temp 0
+push static 21
+call String.dispose 1
+pop temp 0
+push static 22
+call String.dispose 1
+pop temp 0
+push static 23
+call String.dispose 1
+pop temp 0
+push static 24
+call String.dispose 1
+pop temp 0
+push static 25
+call String.dispose 1
+pop temp 0
+push static 26
+call String.dispose 1
+pop temp 0
+push static 27
+call String.dispose 1
+pop temp 0
+push static 28
+call String.dispose 1
+pop temp 0
+push constant 0
+return

@@ -1,0 +1,220 @@
+/** Projectile pool using parallel arrays.
+ *  Positions stored x10 for sub-pixel movement.
+ *  Max 60 active bullets. */
+class Bullet {
+    static int maxBullets;
+    static Array bx, by;      // position x10
+    static Array bvx, bvy;    // velocity (added to pos each tick)
+    static Array blife;        // ticks remaining
+    static Array bdelay;       // ticks before becoming active
+    static int count;          // active bullets
+
+    function void init() {
+        let maxBullets = 60;
+        let bx    = Array.new(60);
+        let by    = Array.new(60);
+        let bvx   = Array.new(60);
+        let bvy   = Array.new(60);
+        let blife  = Array.new(60);
+        let bdelay = Array.new(60);
+        let count = 0;
+        return;
+    }
+
+    /** Add a single bullet. Positions in pixels, velocity x10. */
+    function void add(int px, int py, int vx, int vy, int life, int delay) {
+        if (count > 58) { return; } // pool full
+        let bx[count]    = px * 10;
+        let by[count]    = py * 10;
+        let bvx[count]   = vx;
+        let bvy[count]   = vy;
+        let blife[count]  = life;
+        let bdelay[count] = delay;
+        let count = count + 1;
+        return;
+    }
+
+    /** Spawn burst pattern: N bullets in circle.
+     *  step16 = 16/N (e.g. 2 for 8-way, 1 for 16-way).
+     *  speed is velocity magnitude x10. */
+    function void spawnBurst(int cx, int cy, int n, int speed, int offset) {
+        var int i, idx, vx, vy;
+        let i = 0;
+        while (i < n) {
+            let idx = offset + ((i * 16) / n);
+            // Wrap
+            while (idx > 15) { let idx = idx - 16; }
+            while (idx < 0)  { let idx = idx + 16; }
+            let vx = Trig.cos(idx) * speed / 10;
+            let vy = Trig.sin(idx) * speed / 10;
+            do Bullet.add(cx, cy, vx, vy, 80, 0);
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Spawn aimed triple shot toward (tx, ty) */
+    function void spawnAimed(int cx, int cy, int tx, int ty, int speed) {
+        var int dx, dy, adx, ady, bigger, vx, vy, pvx, pvy;
+        let dx = tx - cx;
+        let dy = ty - cy;
+        let adx = Math.abs(dx);
+        let ady = Math.abs(dy);
+        let bigger = Math.max(adx, ady);
+        if (bigger = 0) { let bigger = 1; }
+
+        let vx = (dx * speed) / bigger;
+        let vy = (dy * speed) / bigger;
+
+        // Center
+        do Bullet.add(cx, cy, vx, vy, 80, 0);
+
+        // Spread: perpendicular offsets
+        if (adx > ady) {
+            let pvx = vx;
+            let pvy = vy - (speed / 3);
+            do Bullet.add(cx, cy, pvx, pvy, 80, 0);
+            let pvy = vy + (speed / 3);
+            do Bullet.add(cx, cy, pvx, pvy, 80, 0);
+        } else {
+            let pvx = vx - (speed / 3);
+            let pvy = vy;
+            do Bullet.add(cx, cy, pvx, pvy, 80, 0);
+            let pvx = vx + (speed / 3);
+            do Bullet.add(cx, cy, pvx, pvy, 80, 0);
+        }
+        return;
+    }
+
+    /** Spawn spiral: 12 bullets with staggered delay */
+    function void spawnSpiral(int cx, int cy, int speed, int startOfs) {
+        var int i, idx, vx, vy, d;
+        let i = 0;
+        while (i < 12) {
+            let idx = startOfs + ((i * 5) / 4);
+            while (idx > 15) { let idx = idx - 16; }
+            while (idx < 0)  { let idx = idx + 16; }
+            let vx = Trig.cos(idx) * speed / 10;
+            let vy = Trig.sin(idx) * speed / 10;
+            let d = i * 3;
+            do Bullet.add(cx, cy, vx, vy, 80, d);
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Spawn cross: 4 cardinal directions, 3 bullets each */
+    function void spawnCross(int cx, int cy, int speed) {
+        var int d, j, sp;
+        let d = 0;
+        while (d < 4) {
+            let j = 0;
+            while (j < 3) {
+                let sp = speed + (j * 3);
+                // d: 0=up, 1=right, 2=down, 3=left
+                if (d = 0) { do Bullet.add(cx, cy, 0, -sp, 70, j * 4); }
+                if (d = 1) { do Bullet.add(cx, cy, sp, 0, 70, j * 4); }
+                if (d = 2) { do Bullet.add(cx, cy, 0, sp, 70, j * 4); }
+                if (d = 3) { do Bullet.add(cx, cy, -sp, 0, 70, j * 4); }
+                let j = j + 1;
+            }
+            let d = d + 1;
+        }
+        return;
+    }
+
+    /** Spawn rain: bullets falling from random X positions */
+    function void spawnRain(int n, int speed) {
+        var int i, rx;
+        let i = 0;
+        while (i < n) {
+            let rx = 20 + RNG.range(440);
+            do Bullet.add(rx, 0, RNG.between(-2, 2), speed, 70, i * 5);
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Update all bullets. Check collision with player (px, py).
+     *  Returns damage dealt to player this tick. */
+    function int update(int px, int py) {
+        var int i, screenX, screenY, ddx, ddy, dmg;
+        let dmg = 0;
+        let i = 0;
+        while (i < count) {
+            // Delay countdown
+            if (bdelay[i] > 0) {
+                let bdelay[i] = bdelay[i] - 1;
+                let i = i + 1;
+            } else {
+                // Move
+                let bx[i] = bx[i] + bvx[i];
+                let by[i] = by[i] + bvy[i];
+                let blife[i] = blife[i] - 1;
+
+                let screenX = bx[i] / 10;
+                let screenY = by[i] / 10;
+
+                // Out of bounds or expired?
+                if ((blife[i] < 1) | (screenX < -15) | (screenX > 495) | (screenY < -15) | (screenY > 239)) {
+                    // Remove: swap with last
+                    let count = count - 1;
+                    if (i < count) {
+                        let bx[i]    = bx[count];
+                        let by[i]    = by[count];
+                        let bvx[i]   = bvx[count];
+                        let bvy[i]   = bvy[count];
+                        let blife[i]  = blife[count];
+                        let bdelay[i] = bdelay[count];
+                    }
+                    // Don't increment i
+                } else {
+                    // Check player collision
+                    let ddx = Math.abs(screenX - px);
+                    let ddy = Math.abs(screenY - py);
+                    if ((ddx < 6) & (ddy < 6)) {
+                        let dmg = dmg + 2;
+                        // Remove bullet
+                        let count = count - 1;
+                        if (i < count) {
+                            let bx[i]    = bx[count];
+                            let by[i]    = by[count];
+                            let bvx[i]   = bvx[count];
+                            let bvy[i]   = bvy[count];
+                            let blife[i]  = blife[count];
+                            let bdelay[i] = bdelay[count];
+                        }
+                    } else {
+                        let i = i + 1;
+                    }
+                }
+            }
+        }
+        return dmg;
+    }
+
+    /** Clear all bullets */
+    function void clearAll() {
+        let count = 0;
+        return;
+    }
+
+    function int getCount() { return count; }
+
+    /** Get screen X of bullet i */
+    function int getScreenX(int i) { return bx[i] / 10; }
+    /** Get screen Y of bullet i */
+    function int getScreenY(int i) { return by[i] / 10; }
+    /** Is bullet i delayed? */
+    function boolean isDelayed(int i) { return (bdelay[i] > 0); }
+
+    function void dispose() {
+        do bx.dispose();
+        do by.dispose();
+        do bvx.dispose();
+        do bvy.dispose();
+        do blife.dispose();
+        do bdelay.dispose();
+        return;
+    }
+}
